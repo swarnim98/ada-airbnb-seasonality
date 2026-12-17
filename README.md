@@ -5,11 +5,11 @@ Author: **Swarnima Dhabriya**
 
 ## Research question
 Do hosts raise prices in the tourist season, by how much, does this differ
-between beach/island destinations (Mallorca, Crete) and cities (Florence,
+between beach/island destinations (Mallorca, Crete) and cities (Venice,
 Amsterdam), and which kinds of listings and hosts raise prices most?
 
-The same listing is followed across four quarterly snapshots
-(Dec 2025, Mar 2026, Jun 2026, Sep 2026) using its Airbnb listing ID.
+The same listing is followed across quarterly snapshots (Mar, Jun and Sep 2026,
+plus Sep 2025 to separate seasonality from yearly price drift) using its Airbnb listing ID.
 
 ## Repository contents
 | Path | What it is |
@@ -17,7 +17,7 @@ The same listing is followed across four quarterly snapshots
 | `paper/paper.pdf` | The paper (SIAM template) |
 | `recording.md` | Link to the ~15-minute recording |
 | `code/helpers.py` | Shared paths, place list, download and cleaning functions |
-| `code/01_get_data.ipynb` | Downloads the 16 Inside Airbnb files into `data/raw/` |
+| `code/01_get_data.ipynb` | Downloads the 15 Inside Airbnb files into `data/raw/` |
 | `code/02_clean_panel.ipynb` | Cleans and matches listings across quarters → `data/processed/` |
 | `code/03_seasonality.ipynb` | Within-listing seasonal price index, ridge regression |
 | `code/04_pca_models.ipynb` | PCA on listing features; random forest / gradient boosting, transfer tests |
