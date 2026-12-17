@@ -1,0 +1,10 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
+# raw and processed data are re-created by code/01 and code/02
+data/raw/
+data/processed/
