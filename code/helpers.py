@@ -22,36 +22,48 @@ SEED = 42
 BASE_URL = "https://data.insideairbnb.com"
 
 # ---------------------------------------------------------------- places
-# Four quarterly scrapes per place (Dec 2025 -> Sep 2026), same listing IDs
-# can be followed across them. Dates checked against data.insideairbnb.com.
-QUARTERS = ["Dec25", "Mar26", "Jun26", "Sep26"]
+# Quarterly scrapes whose `price` column is filled. Checked against
+# data.insideairbnb.com on 17 Dec 2026: every December 2025 scrape (and
+# Florence March 2026) has an empty price column, so they are not used.
+#   CORE  : the three 2026 snapshots every place has -> the seasonal index
+#   BASE  : March 2026, the low-season reference
+#   Sep25 : same month one year earlier (not available for Venice), used to
+#           separate seasonal pricing from a general year-on-year price rise
+QUARTERS = ["Sep25", "Mar26", "Jun26", "Sep26"]
+CORE = ["Mar26", "Jun26", "Sep26"]
+BASE = "Mar26"
+QLABEL = {"Sep25": "Sep 2025", "Mar26": "Mar 2026", "Jun26": "Jun 2026", "Sep26": "Sep 2026"}
 
 PLACES = {
     "Mallorca": {
         "path": "spain/islas-baleares/mallorca",
         "type": "beach",
-        "dates": {"Dec25": "2025-12-25", "Mar26": "2026-03-26",
+        "dates": {"Sep25": "2025-09-21", "Mar26": "2026-03-26",
                   "Jun26": "2026-06-23", "Sep26": "2026-09-19"},
     },
     "Crete": {
         "path": "greece/crete/crete",
         "type": "beach",
-        "dates": {"Dec25": "2025-12-29", "Mar26": "2026-03-30",
+        "dates": {"Sep25": "2025-09-28", "Mar26": "2026-03-30",
                   "Jun26": "2026-06-29", "Sep26": "2026-09-25"},
     },
-    "Florence": {
-        "path": "italy/toscana/florence",
+    "Venice": {
+        "path": "italy/veneto/venice",
         "type": "city",
-        "dates": {"Dec25": "2025-12-26", "Mar26": "2026-03-27",
-                  "Jun26": "2026-06-26", "Sep26": "2026-09-19"},
+        "dates": {"Mar26": "2026-03-19", "Jun26": "2026-06-15", "Sep26": "2026-09-16"},
     },
     "Amsterdam": {
         "path": "the-netherlands/north-holland/amsterdam",
         "type": "city",
-        "dates": {"Dec25": "2025-12-12", "Mar26": "2026-03-19",
+        "dates": {"Sep25": "2025-09-11", "Mar26": "2026-03-19",
                   "Jun26": "2026-06-15", "Sep26": "2026-09-16"},
     },
 }
+
+
+def quarters_of(place):
+    """Quarters available for a place, in time order."""
+    return [q for q in QUARTERS if q in PLACES[place]["dates"]]
 
 # ---------------------------------------------------------------- download
 def file_url(place, quarter, kind="listings"):
@@ -96,8 +108,9 @@ KEEP_COLS = [
 
 def load_listings(place, quarter):
     """Read one listings file, keeping only the columns used in the project."""
+    # ids are read as text: they are 18-19 digit numbers that lose precision as floats
     df = pd.read_csv(raw_path(place, quarter), usecols=lambda c: c in KEEP_COLS,
-                     low_memory=False)
+                     dtype={"id": str, "host_id": str}, low_memory=False)
     df["place"] = place
     df["place_type"] = PLACES[place]["type"]
     df["quarter"] = quarter
