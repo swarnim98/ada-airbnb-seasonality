@@ -20,8 +20,8 @@ plus Sep 2025 to separate seasonality from yearly price drift) using its Airbnb 
 | `code/01_get_data.ipynb` | Downloads the 15 Inside Airbnb files into `data/raw/` |
 | `code/02_clean_panel.ipynb` | Cleans and matches listings across quarters → `data/processed/` |
 | `code/03_seasonality.ipynb` | Within-listing seasonal price index, ridge regression |
-| `code/04_pca_models.ipynb` | PCA on listing features; random forest / gradient boosting, transfer tests |
-| `code/05_clusters.ipynb` | Clustering of listings' four-quarter price paths |
+| `code/04_pca_models.ipynb` | PCA and PCR; ridge vs random forest vs gradient boosting; transfer between places |
+| `code/05_clusters.ipynb` | k-means clustering of listings' 2026 price paths, checked with a Gaussian mixture |
 | `data/README.md` | Data source and licence |
 | `figures/` | Every figure in the paper, produced by the notebooks |
 
