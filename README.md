@@ -1,42 +1,58 @@
-# Do Airbnb hosts price the tourist season?
+# What drives Airbnb prices across European cities and seasons?
 
 Semester project, Advanced Data Analytics, HEC Lausanne (UNIL), Autumn 2026.
 Author: **Swarnima Dhabriya**
 
 ## Research question
-Do hosts raise prices in the tourist season, by how much, does this differ
-between beach/island destinations (Mallorca, Crete) and cities (Venice,
-Amsterdam), and which kinds of listings and hosts raise prices most?
+What drives Airbnb listing prices, do these drivers hold across European cities,
+and how do prices move through the seasons?
 
-The same listing is followed across quarterly snapshots (Mar, Jun and Sep 2026,
-plus Sep 2025 to separate seasonality from yearly price drift) using its Airbnb listing ID.
+The project uses 21 European cities and regions from Inside Airbnb (islands,
+regional and mountain areas, warm southern cities, northern cities, capitals),
+each with four 2026 snapshots (March, June, September, December), so the same
+listings can be followed through the year.
+
+## Plan
+| Step | Question | Notebook | Status |
+|---|---|---|---|
+| Data | Download, convert prices to EUR, clean, build features | `code/01_data.ipynb` | done |
+| 1 | One price model for all cities: which drivers matter, and do they hold in cities the model has not seen? | `code/02_global_model.ipynb` | done |
+| 2 | Cluster cities by the amenities their listings offer | to come | |
+| 3 | Does a model per city cluster predict better than one global model? | to come | |
+| 4 | Seasonality: same listings across March, June, September, December, by cluster | to come | |
+| 5 | Which listings raise prices most in season? | to come | |
+
+The first version of the project (four places, seasonality only) is kept in
+`archive/v1_four_places/` for reference.
 
 ## Repository contents
 | Path | What it is |
 |---|---|
-| `paper/paper.pdf` | The paper (SIAM template) |
+| `code/helpers.py` | The 21 cities and snapshot dates, exchange rates, download, cleaning and feature rules |
+| `code/01_data.ipynb` | Downloads 84 Inside Airbnb files into `data/raw/`, writes cleaned tables to `data/processed/` |
+| `code/02_global_model.ipynb` | Step 1: ridge, random forest and gradient boosting; known vs unseen cities; drivers |
+| `results/` | Result tables (CSV) written by the notebooks |
+| `figures/` | Figures written by the notebooks |
+| `data/README.md` | Data source, snapshots used, currency conversion, licence |
+| `paper/` | The paper |
 | `recording.md` | Link to the ~15-minute recording |
-| `code/helpers.py` | Shared paths, place list, download and cleaning functions |
-| `code/01_get_data.ipynb` | Downloads the 15 Inside Airbnb files into `data/raw/` |
-| `code/02_clean_panel.ipynb` | Cleans and matches listings across quarters → `data/processed/` |
-| `code/03_seasonality.ipynb` | Within-listing seasonal price index, ridge regression |
-| `code/04_pca_models.ipynb` | PCA and PCR; ridge vs random forest vs gradient boosting; transfer between places |
-| `code/05_clusters.ipynb` | k-means clustering of listings' 2026 price paths, checked with a Gaussian mixture |
-| `data/README.md` | Data source and licence |
-| `figures/` | Every figure in the paper, produced by the notebooks |
 
 ## How to reproduce
 ```bash
 pip install -r requirements.txt
 cd code
-# run the notebooks in order, each top to bottom:
-# 01_get_data -> 02_clean_panel -> 03_seasonality -> 04_pca_models -> 05_clusters
+# run the notebooks in order, each top to bottom: 01_data -> 02_global_model -> ...
 ```
-Each stage reads only the files written by earlier stages, so any stage can be
-re-run on its own once the earlier ones have run once.
+Each notebook reads only files written by earlier notebooks. `01_data` needs
+internet access and about 1 GB of disk space.
 
-**Run time and resources:** to be measured on the course Nuvolos workspace
-(standard instance, no GPU). Internet access is needed for stage 01.
+**Run time and memory** (designed for a 1-CPU / 4 GB Nuvolos workspace;
+measured on a laptop limited to one thread):
+
+| Notebook | Run time | Peak memory |
+|---|---|---|
+| `01_data` | about 1.5 min once the 84 files (0.6 GB) are downloaded; downloading adds 5-20 min | 1.1 GB |
+| `02_global_model` | about 10.5 min (expect 15-25 min on Nuvolos) | 0.75 GB |
 
 ## Data
 Inside Airbnb, CC BY 4.0. See [`data/README.md`](data/README.md).
