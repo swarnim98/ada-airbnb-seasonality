@@ -1,28 +1,57 @@
 # Data
 
-**Source:** [Inside Airbnb](https://insideairbnb.com/get-the-data/), quarterly "detailed listings" files
-(`listings.csv.gz`):
+**Source:** [Inside Airbnb](https://insideairbnb.com/get-the-data/), quarterly
+"detailed listings" files (`listings.csv.gz`), one per city and snapshot.
 
-| Place | Type | Sep 2025 | Mar 2026 | Jun 2026 | Sep 2026 |
-|---|---|---|---|---|---|
-| Mallorca | beach island | 2025-09-21 | 2026-03-26 | 2026-06-23 | 2026-09-19 |
-| Crete | beach island | 2025-09-28 | 2026-03-30 | 2026-06-29 | 2026-09-25 |
-| Venice | city | not published | 2026-03-19 | 2026-06-15 | 2026-09-16 |
-| Amsterdam | city | 2025-09-11 | 2026-03-19 | 2026-06-15 | 2026-09-16 |
+**Coverage:** 21 European cities and regions, four 2026 snapshots each:
 
-Exact URLs are built in `code/helpers.py` (`PLACES`).
+| Type (from a first clustering) | Cities |
+|---|---|
+| Sun-and-sea islands | Crete, Mallorca, Menorca |
+| Regional / countryside & mountains | Costa Brava (Girona), Trentino, Pays Basque, Bergamo |
+| Warm southern cities | Rome, Athens, Seville, Malaga, Venice |
+| Northern cities | Amsterdam, Copenhagen, Stockholm, Bordeaux |
+| Large "work-and-stay" cities | Vienna, Munich, Lisbon, Zurich, Edinburgh |
 
-**Snapshots not used, and why:** the December 2025 scrapes of all these places
-(and Florence's March 2026 scrape) are published but their `price` column is
-empty, so they cannot be used to study prices. This was checked on 17 December
-2026 by counting priced rows in every file. Florence was therefore replaced by
-Venice, the other Italian art city with three priced 2026 snapshots.
+| Snapshot | Scraped |
+|---|---|
+| March 2026 | 19-31 Mar 2026 |
+| June 2026 | 15-30 Jun 2026 |
+| September 2026 | 16-28 Sep 2026 |
+| December 2026 | 1-11 Dec 2026 |
+
+The exact scrape date of every file, and the URL pattern, are in
+`code/helpers.py` (`CITIES`); `results/01_files.csv` lists every file downloaded.
+
+**Why these 21:** every one has a priced file for all four snapshots, and
+together they cover all kinds of destination. Very large regions (London, Paris,
+Sicily, Puglia, Greek islands) were left out to keep the project light enough
+for a 1-CPU / 4 GB workspace. Left out for missing data (checked on
+20 Dec 2026 by counting priced rows in every file): the March 2026 files of
+Berlin, Bologna, Brussels, Budapest, Florence, Milan, Naples, Prague, Valencia
+and the Greek islands have an empty `price` column, and the December 2026 files
+of Barcelona and Milan are empty placeholders. December 2025 files are not used:
+those scraped in December have no prices, and the others use an older layout
+without the quote dates.
+
+The December 2026 files were not yet listed on the "Get the data" page when they
+were downloaded (20 Dec 2026); they are on the same file server
+(`data.insideairbnb.com`) with the same layout as the other snapshots.
+
+**What the price is:** the nightly price Airbnb quoted for the next bookable
+stay (`price_quote_checkin_date` to `price_quote_checkout_date`), usually
+1-2 weeks after the scrape, for 2-4 nights.
+
+**Currency:** prices are shown with a "$" sign but are in the local currency.
+They are converted to EUR with the ECB euro reference rate, monthly average of
+the scrape month (GBP, CHF, DKK, SEK; source: ECB Data
+Portal, series `EXR.M.<currency>.EUR.SP00.A`, retrieved 20 Dec 2026). The rates
+are written in `code/helpers.py` (`FX`).
 
 **Licence:** Inside Airbnb data is released under the
 [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 It may be shared and adapted with attribution: data from Inside Airbnb, insideairbnb.com.
 
-**Why the files are not in this repository:** the raw files are re-downloaded by
-`code/01_get_data.ipynb` into `data/raw/` (about 120 MB compressed), and the
-cleaned panel is rebuilt by `code/02_clean_panel.ipynb` into `data/processed/`.
-Both folders are git-ignored so the repository stays small.
+**Why the files are not in this repository:** `code/01_data.ipynb` downloads
+them into `data/raw/` (about 0.6 GB compressed) and writes the cleaned tables to
+`data/processed/`. Both folders are git-ignored so the repository stays small.
