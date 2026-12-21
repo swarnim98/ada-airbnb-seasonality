@@ -1,0 +1,6 @@
+model,setting,cv AUC,sd
+Logistic regression,C=0.01,0.6617,0.0111
+Logistic regression,C=0.1,0.6613,0.0114
+Logistic regression,C=1.0,0.6612,0.0114
+Gradient boosting,"leaves=15, lr=0.1",0.687,0.0077
+Gradient boosting,"leaves=31, lr=0.05",0.6904,0.0073

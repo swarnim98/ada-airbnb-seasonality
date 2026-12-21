@@ -1,0 +1,27 @@
+,,share of strong raisers,listings
+host_listings,1,0.1792,23809
+host_listings,2,0.2016,7361
+host_listings,3-5,0.2656,10327
+host_listings,6-20,0.3136,12943
+host_listings,21+,0.3527,10926
+availability_365,0-90,0.2519,9006
+availability_365,91-180,0.2674,10569
+availability_365,181-270,0.2492,13232
+availability_365,271-365,0.2461,32559
+minimum_nights,1,0.2852,31610
+minimum_nights,2,0.2366,20000
+minimum_nights,3-4,0.2067,9486
+minimum_nights,5-7,0.1862,3184
+minimum_nights,8+,0.0759,922
+density_rel,least,0.171,13087
+density_rel,2,0.2313,13060
+density_rel,3,0.2489,13074
+density_rel,4,0.294,13072
+density_rel,most,0.3099,13073
+number_of_reviews,0,0.235,5970
+number_of_reviews,1-10,0.2416,17249
+number_of_reviews,11-50,0.2495,20396
+number_of_reviews,51-200,0.2555,15935
+number_of_reviews,200+,0.2882,5816
+am_pool,no pool,0.2434,56729
+am_pool,pool,0.3009,8637
