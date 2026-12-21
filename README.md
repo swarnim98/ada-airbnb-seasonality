@@ -17,7 +17,7 @@ listings can be followed through the year.
 |---|---|---|---|
 | Data | Download, convert prices to EUR, clean, build features | `code/01_data.ipynb` | done |
 | 1 | One price model for all cities: which drivers matter, and do they hold in cities the model has not seen? | `code/02_global_model.ipynb` | done |
-| 2 | Cluster cities by the amenities their listings offer | to come | |
+| 2 | Which types of destination exist? Cluster cities by the amenities their listings offer | `code/03_city_clusters.ipynb` | done |
 | 3 | Does a model per city cluster predict better than one global model? | to come | |
 | 4 | Seasonality: same listings across March, June, September, December, by cluster | to come | |
 | 5 | Which listings raise prices most in season? | to come | |
@@ -31,6 +31,7 @@ The first version of the project (four places, seasonality only) is kept in
 | `code/helpers.py` | The 21 cities and snapshot dates, exchange rates, download, cleaning and feature rules |
 | `code/01_data.ipynb` | Downloads 84 Inside Airbnb files into `data/raw/`, writes cleaned tables to `data/processed/` |
 | `code/02_global_model.ipynb` | Step 1: ridge, random forest and gradient boosting; known vs unseen cities; drivers |
+| `code/03_city_clusters.ipynb` | Step 2: PCA, k-means, Ward and Gaussian mixture clustering of the 21 cities into 4 destination types |
 | `results/` | Result tables (CSV) written by the notebooks |
 | `figures/` | Figures written by the notebooks |
 | `data/README.md` | Data source, snapshots used, currency conversion, licence |
@@ -41,7 +42,7 @@ The first version of the project (four places, seasonality only) is kept in
 ```bash
 pip install -r requirements.txt
 cd code
-# run the notebooks in order, each top to bottom: 01_data -> 02_global_model -> ...
+# run the notebooks in order, each top to bottom: 01_data -> 02_global_model -> 03_city_clusters -> ...
 ```
 Each notebook reads only files written by earlier notebooks. `01_data` needs
 internet access and about 1 GB of disk space.
@@ -53,6 +54,7 @@ measured on a laptop limited to one thread):
 |---|---|---|
 | `01_data` | about 1.5 min once the 84 files (0.6 GB) are downloaded; downloading adds 5-20 min | 1.1 GB |
 | `02_global_model` | about 10.5 min (expect 15-25 min on Nuvolos) | 0.75 GB |
+| `03_city_clusters` | under 1 min | 0.5 GB |
 
 ## Data
 Inside Airbnb, CC BY 4.0. See [`data/README.md`](data/README.md).
