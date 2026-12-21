@@ -1,0 +1,5 @@
+model,r2_raw_median,r2_calibrated_median,r2_calibrated_mean,r2_calibrated_min,typical_error_pct
+Global,0.3991,0.5855,0.5807,0.2875,34.1661
+Global + cluster,0.3508,0.5675,0.5831,0.3609,34.5279
+Cluster only,0.2638,0.5578,0.5635,0.38,36.6872
+Random cities,0.2801,0.5348,0.5019,0.011,37.2438
