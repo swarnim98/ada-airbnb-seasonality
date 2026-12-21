@@ -1,0 +1,7 @@
+k,within-cluster variance,silhouette,agreement with Ward,agreement with Gaussian mixture,smallest cluster
+2,386.7304,0.4043,0.4733,1.0,4
+3,296.7112,0.224,0.4392,0.8298,4
+4,242.5903,0.2133,1.0,0.837,3
+5,206.8268,0.194,1.0,0.6674,3
+6,177.4273,0.1953,1.0,0.6014,2
+7,152.7213,0.1812,1.0,0.6146,1
