@@ -20,7 +20,7 @@ listings can be followed through the year.
 | 2 | Which types of destination exist? Cluster cities by the amenities their listings offer | `code/03_city_clusters.ipynb` | done |
 | 3 | Does a model per destination cluster predict better than one global model? Do drivers differ by cluster? | `code/04_cluster_models.ipynb` | done |
 | 4 | Seasonality: same listings across March, June, September, December, by destination cluster | `code/05_seasonality.ipynb` | done |
-| 5 | Which listings raise prices most in season? | to come | |
+| 5 | Which listings raise prices most in peak season? Classifier judged by AUC on unseen hosts | `code/06_seasonal_raisers.ipynb` | done |
 
 The first version of the project (four places, seasonality only) is kept in
 `archive/v1_four_places/` for reference.
@@ -34,6 +34,7 @@ The first version of the project (four places, seasonality only) is kept in
 | `code/03_city_clusters.ipynb` | Step 2: PCA, k-means, Ward and Gaussian mixture clustering of the 21 cities into 4 destination types |
 | `code/04_cluster_models.ipynb` | Step 3: leave-one-city-out test of global vs cluster models; drivers and amenity premiums by cluster |
 | `code/05_seasonality.ipynb` | Step 4: fixed-effects panel regression of same-listing prices by season; permutation test of clusters |
+| `code/06_seasonal_raisers.ipynb` | Step 5: logistic regression and gradient-boosting classifier of strong seasonal raisers, split by host |
 | `results/` | Result tables (CSV) written by the notebooks |
 | `figures/` | Figures written by the notebooks |
 | `data/README.md` | Data source, snapshots used, currency conversion, licence |
@@ -44,7 +45,7 @@ The first version of the project (four places, seasonality only) is kept in
 ```bash
 pip install -r requirements.txt
 cd code
-# run the notebooks in order, each top to bottom: 01_data -> 02_global_model -> 03_city_clusters -> 04_cluster_models -> 05_seasonality -> ...
+# run the notebooks in order, each top to bottom: 01_data -> 02_global_model -> 03_city_clusters -> 04_cluster_models -> 05_seasonality -> 06_seasonal_raisers
 ```
 Each notebook reads only files written by earlier notebooks. `01_data` needs
 internet access and about 1 GB of disk space.
@@ -59,6 +60,7 @@ measured on a laptop limited to one thread):
 | `03_city_clusters` | under 1 min | 0.5 GB |
 | `04_cluster_models` | about 9 min (expect 15-20 min on Nuvolos) | 0.7 GB |
 | `05_seasonality` | under 1 min | 0.7 GB |
+| `06_seasonal_raisers` | about 2 min (expect 3-5 min on Nuvolos) | 1.0 GB |
 
 ## Data
 Inside Airbnb, CC BY 4.0. See [`data/README.md`](data/README.md).
