@@ -26,7 +26,7 @@ and Run All):
 | `01_get_data` | downloads the 84 Inside Airbnb files to `data/raw/` | 5-20 min (download) | 0.1 GB |
 | `02_clean` | prices to EUR, cleaning, features, data exploration | about 1.5 min | 0.9 GB |
 | `03_model_clusters` | destination types: PCA, k-means, Ward, stability | under 1 min | 0.3 GB |
-| `04_model_prices` | ridge vs gradient boosting; known and unseen cities; drivers; global vs cluster models; amenity premiums; other seasons | about 15 min (25 min on Nuvolos) | 0.5 GB |
+| `04_model_prices` | ridge vs gradient boosting; known and unseen cities; drivers; global vs cluster models; amenity premiums; other seasons | about 18 min (30 min on Nuvolos) | 0.5 GB |
 | `05_model_seasonality` | same-listing seasonal index (fixed effects, bootstrap), permutation test | under 1 min | 0.6 GB |
 | `06_figures` | draws every figure from the tables in `results/` | under 1 min | 0.3 GB |
 
