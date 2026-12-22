@@ -1,0 +1,22 @@
+,cluster,unseen city (section 4),own-city model,rank correlation with all-city drivers
+Bergamo,Regional getaways,0.3103,0.4841,0.4226
+Trentino,Regional getaways,0.339,0.4637,0.4285
+Seville,Warm southern cities,0.4417,0.5151,0.4999
+Athens,Warm southern cities,0.5242,0.6138,0.6307
+Zurich,Northern & central cities,0.5586,0.7249,0.4148
+Copenhagen,Northern & central cities,0.5632,0.601,0.4566
+Menorca,Island resorts,0.575,0.7592,0.6249
+Rome,Warm southern cities,0.5763,0.639,0.5883
+Munich,Northern & central cities,0.5772,0.6693,0.493
+Costa Brava,Regional getaways,0.62,0.6723,0.4582
+Vienna,Northern & central cities,0.6203,0.6613,0.6219
+Venice,Warm southern cities,0.6348,0.7137,0.5673
+Malaga,Warm southern cities,0.6561,0.747,0.3974
+Amsterdam,Northern & central cities,0.6591,0.6949,0.5671
+Crete,Island resorts,0.6674,0.7597,0.3707
+Mallorca,Island resorts,0.6822,0.7704,0.4131
+Pays Basque,Regional getaways,0.6958,0.7468,0.4662
+Stockholm,Northern & central cities,0.6994,0.7426,0.409
+Lisbon,Northern & central cities,0.7074,0.6497,0.4494
+Edinburgh,Northern & central cities,0.7089,0.7059,0.5297
+Bordeaux,Northern & central cities,0.7445,0.8117,0.5141

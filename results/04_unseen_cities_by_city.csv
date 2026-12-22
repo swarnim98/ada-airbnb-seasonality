@@ -1,0 +1,64 @@
+model,city,cluster,r2,error_pct,level
+Ridge,Amsterdam,Northern & central cities,0.5929,31.7615,5.6916
+Ridge,Athens,Warm southern cities,0.4831,34.4291,4.6012
+Ridge,Bergamo,Regional getaways,0.3401,33.6213,4.8983
+Ridge,Bordeaux,Northern & central cities,0.7175,34.223,4.7274
+Ridge,Copenhagen,Northern & central cities,0.5183,30.6577,5.2157
+Ridge,Costa Brava,Regional getaways,0.5407,39.8589,5.2168
+Ridge,Crete,Island resorts,0.6039,44.5715,5.0993
+Ridge,Edinburgh,Northern & central cities,0.6365,32.5719,5.565
+Ridge,Lisbon,Northern & central cities,0.6677,34.0615,4.9925
+Ridge,Malaga,Warm southern cities,0.5664,35.1464,5.0959
+Ridge,Mallorca,Island resorts,0.529,50.3274,5.6081
+Ridge,Menorca,Island resorts,0.425,44.6385,5.5223
+Ridge,Munich,Northern & central cities,0.4924,49.9139,5.16
+Ridge,Pays Basque,Regional getaways,0.6464,40.6328,5.0641
+Ridge,Rome,Warm southern cities,0.5194,33.239,5.0586
+Ridge,Seville,Warm southern cities,0.3939,36.3975,4.5549
+Ridge,Stockholm,Northern & central cities,0.6176,41.3286,5.0613
+Ridge,Trentino,Regional getaways,0.3067,35.8103,5.1629
+Ridge,Venice,Warm southern cities,0.5387,35.6106,5.1954
+Ridge,Vienna,Northern & central cities,0.5343,36.9053,4.7955
+Ridge,Zurich,Northern & central cities,0.54,35.2476,5.3638
+Gradient boosting,Amsterdam,Northern & central cities,0.6591,28.6035,5.6083
+Gradient boosting,Athens,Warm southern cities,0.5242,32.9751,4.6061
+Gradient boosting,Bergamo,Regional getaways,0.3103,36.0609,4.8677
+Gradient boosting,Bordeaux,Northern & central cities,0.7445,32.5605,4.7808
+Gradient boosting,Copenhagen,Northern & central cities,0.5632,28.6524,5.2859
+Gradient boosting,Costa Brava,Regional getaways,0.62,36.6236,5.1608
+Gradient boosting,Crete,Island resorts,0.6674,40.7799,4.9299
+Gradient boosting,Edinburgh,Northern & central cities,0.7089,28.7942,5.519
+Gradient boosting,Lisbon,Northern & central cities,0.7074,31.7139,5.0705
+Gradient boosting,Malaga,Warm southern cities,0.6561,30.3357,5.0919
+Gradient boosting,Mallorca,Island resorts,0.6822,40.9672,5.6704
+Gradient boosting,Menorca,Island resorts,0.575,37.1042,5.7023
+Gradient boosting,Munich,Northern & central cities,0.5772,44.1459,5.1866
+Gradient boosting,Pays Basque,Regional getaways,0.6958,36.4644,5.1251
+Gradient boosting,Rome,Warm southern cities,0.5763,30.9845,5.0644
+Gradient boosting,Seville,Warm southern cities,0.4417,33.668,4.5316
+Gradient boosting,Stockholm,Northern & central cities,0.6994,35.4978,5.0668
+Gradient boosting,Trentino,Regional getaways,0.339,35.3532,5.2323
+Gradient boosting,Venice,Warm southern cities,0.6348,30.9992,5.2154
+Gradient boosting,Vienna,Northern & central cities,0.6203,31.9626,4.8471
+Gradient boosting,Zurich,Northern & central cities,0.5586,35.0455,5.2403
+Baseline: GB on raw log price,Amsterdam,Northern & central cities,0.5857,32.5428,0.5163
+Baseline: GB on raw log price,Athens,Warm southern cities,0.5214,32.9868,-0.3733
+Baseline: GB on raw log price,Bergamo,Regional getaways,0.2966,37.2753,-0.3126
+Baseline: GB on raw log price,Bordeaux,Northern & central cities,0.7479,32.389,-0.3834
+Baseline: GB on raw log price,Copenhagen,Northern & central cities,0.5139,30.9753,0.3219
+Baseline: GB on raw log price,Costa Brava,Regional getaways,0.6601,33.4457,-0.0958
+Baseline: GB on raw log price,Crete,Island resorts,0.7007,37.966,-0.2482
+Baseline: GB on raw log price,Edinburgh,Northern & central cities,0.6997,29.7964,0.4771
+Baseline: GB on raw log price,Lisbon,Northern & central cities,0.688,32.9415,0.0336
+Baseline: GB on raw log price,Malaga,Warm southern cities,0.5977,33.7685,0.1942
+Baseline: GB on raw log price,Mallorca,Island resorts,0.6877,39.4542,0.1597
+Baseline: GB on raw log price,Menorca,Island resorts,0.542,38.1817,-0.0298
+Baseline: GB on raw log price,Munich,Northern & central cities,0.5648,45.9185,0.0124
+Baseline: GB on raw log price,Pays Basque,Regional getaways,0.7414,33.0726,-0.0746
+Baseline: GB on raw log price,Rome,Warm southern cities,0.53,34.1204,0.0722
+Baseline: GB on raw log price,Seville,Warm southern cities,0.3937,36.2856,-0.4399
+Baseline: GB on raw log price,Stockholm,Northern & central cities,0.6836,37.1004,-0.1244
+Baseline: GB on raw log price,Trentino,Regional getaways,0.3503,34.191,-0.0459
+Baseline: GB on raw log price,Venice,Warm southern cities,0.5769,35.5197,0.2689
+Baseline: GB on raw log price,Vienna,Northern & central cities,0.5207,37.9302,-0.4112
+Baseline: GB on raw log price,Zurich,Northern & central cities,0.5579,35.7579,0.246

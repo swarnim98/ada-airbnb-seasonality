@@ -1,0 +1,5 @@
+cluster,cities,more often than average,less often
+Island resorts,3,"pool 65%, air_conditioning 88%, free_parking 80%, bbq 52%, crib 64%","paid_parking 5%, elevator 5%, workspace 35%"
+Regional getaways,4,"free_parking 76%, pets_allowed 34%, mountain_view 15%, outdoor_dining 37%, backyard 32%","paid_parking 14%, workspace 32%, self_checkin 32%"
+Warm southern cities,5,"air_conditioning 95%, elevator 41%, city_view 15%, crib 42%, self_checkin 49%","bbq 3%, free_parking 30%, outdoor_dining 15%"
+Northern & central cities,9,"paid_parking 39%, workspace 51%, lake_access 4%, self_checkin 45%, sauna 1%","air_conditioning 18%, free_parking 27%, crib 23%"

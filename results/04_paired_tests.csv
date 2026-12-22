@@ -1,0 +1,4 @@
+comparison,cities where first is better,median difference in R2,Wilcoxon p-value
+Cluster only vs Global,9 of 21,-0.0057,0.412
+Cluster only vs Random cities,17 of 21,0.031,0.0001
+Global vs Random cities,19 of 21,0.0552,0.0

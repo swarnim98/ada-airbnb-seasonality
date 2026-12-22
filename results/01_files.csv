@@ -1,0 +1,85 @@
+city,snapshot,scrape_date,size_mb,url
+Amsterdam,Mar,2026-03-19,3.7,https://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2026-03-19/data/listings.csv.gz
+Amsterdam,Jun,2026-06-15,5.8,https://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2026-06-15/data/listings.csv.gz
+Amsterdam,Sep,2026-09-16,5.9,https://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2026-09-16/data/listings.csv.gz
+Amsterdam,Dec,2026-12-01,6.6,https://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2026-12-01/data/listings.csv.gz
+Athens,Mar,2026-03-30,7.4,https://data.insideairbnb.com/greece/attica/athens/2026-03-30/data/listings.csv.gz
+Athens,Jun,2026-06-28,9.0,https://data.insideairbnb.com/greece/attica/athens/2026-06-28/data/listings.csv.gz
+Athens,Sep,2026-09-22,8.4,https://data.insideairbnb.com/greece/attica/athens/2026-09-22/data/listings.csv.gz
+Athens,Dec,2026-12-08,9.8,https://data.insideairbnb.com/greece/attica/athens/2026-12-08/data/listings.csv.gz
+Bergamo,Mar,2026-03-31,1.9,https://data.insideairbnb.com/italy/lombardia/bergamo/2026-03-31/data/listings.csv.gz
+Bergamo,Jun,2026-06-30,2.5,https://data.insideairbnb.com/italy/lombardia/bergamo/2026-06-30/data/listings.csv.gz
+Bergamo,Sep,2026-09-25,2.4,https://data.insideairbnb.com/italy/lombardia/bergamo/2026-09-25/data/listings.csv.gz
+Bergamo,Dec,2026-12-07,2.6,https://data.insideairbnb.com/italy/lombardia/bergamo/2026-12-07/data/listings.csv.gz
+Bordeaux,Mar,2026-03-25,3.9,https://data.insideairbnb.com/france/nouvelle-aquitaine/bordeaux/2026-03-25/data/listings.csv.gz
+Bordeaux,Jun,2026-06-22,6.6,https://data.insideairbnb.com/france/nouvelle-aquitaine/bordeaux/2026-06-22/data/listings.csv.gz
+Bordeaux,Sep,2026-09-17,6.4,https://data.insideairbnb.com/france/nouvelle-aquitaine/bordeaux/2026-09-17/data/listings.csv.gz
+Bordeaux,Dec,2026-12-03,6.8,https://data.insideairbnb.com/france/nouvelle-aquitaine/bordeaux/2026-12-03/data/listings.csv.gz
+Copenhagen,Mar,2026-03-30,6.1,https://data.insideairbnb.com/denmark/hovedstaden/copenhagen/2026-03-30/data/listings.csv.gz
+Copenhagen,Jun,2026-06-30,11.7,https://data.insideairbnb.com/denmark/hovedstaden/copenhagen/2026-06-30/data/listings.csv.gz
+Copenhagen,Sep,2026-09-25,11.7,https://data.insideairbnb.com/denmark/hovedstaden/copenhagen/2026-09-25/data/listings.csv.gz
+Copenhagen,Dec,2026-12-10,13.0,https://data.insideairbnb.com/denmark/hovedstaden/copenhagen/2026-12-10/data/listings.csv.gz
+Costa Brava,Mar,2026-03-31,9.8,https://data.insideairbnb.com/spain/catalonia/girona/2026-03-31/data/listings.csv.gz
+Costa Brava,Jun,2026-06-30,12.2,https://data.insideairbnb.com/spain/catalonia/girona/2026-06-30/data/listings.csv.gz
+Costa Brava,Sep,2026-09-25,11.6,https://data.insideairbnb.com/spain/catalonia/girona/2026-09-25/data/listings.csv.gz
+Costa Brava,Dec,2026-12-11,12.3,https://data.insideairbnb.com/spain/catalonia/girona/2026-12-11/data/listings.csv.gz
+Crete,Mar,2026-03-30,14.4,https://data.insideairbnb.com/greece/crete/crete/2026-03-30/data/listings.csv.gz
+Crete,Jun,2026-06-29,18.5,https://data.insideairbnb.com/greece/crete/crete/2026-06-29/data/listings.csv.gz
+Crete,Sep,2026-09-25,16.8,https://data.insideairbnb.com/greece/crete/crete/2026-09-25/data/listings.csv.gz
+Crete,Dec,2026-12-08,19.3,https://data.insideairbnb.com/greece/crete/crete/2026-12-08/data/listings.csv.gz
+Edinburgh,Mar,2026-03-26,2.5,https://data.insideairbnb.com/united-kingdom/scotland/edinburgh/2026-03-26/data/listings.csv.gz
+Edinburgh,Jun,2026-06-23,3.6,https://data.insideairbnb.com/united-kingdom/scotland/edinburgh/2026-06-23/data/listings.csv.gz
+Edinburgh,Sep,2026-09-19,3.6,https://data.insideairbnb.com/united-kingdom/scotland/edinburgh/2026-09-19/data/listings.csv.gz
+Edinburgh,Dec,2026-12-03,4.1,https://data.insideairbnb.com/united-kingdom/scotland/edinburgh/2026-12-03/data/listings.csv.gz
+Lisbon,Mar,2026-03-26,13.9,https://data.insideairbnb.com/portugal/lisbon/lisbon/2026-03-26/data/listings.csv.gz
+Lisbon,Jun,2026-06-23,14.3,https://data.insideairbnb.com/portugal/lisbon/lisbon/2026-06-23/data/listings.csv.gz
+Lisbon,Sep,2026-09-19,14.1,https://data.insideairbnb.com/portugal/lisbon/lisbon/2026-09-19/data/listings.csv.gz
+Lisbon,Dec,2026-12-04,16.3,https://data.insideairbnb.com/portugal/lisbon/lisbon/2026-12-04/data/listings.csv.gz
+Malaga,Mar,2026-03-31,4.6,https://data.insideairbnb.com/spain/andalucía/malaga/2026-03-31/data/listings.csv.gz
+Malaga,Jun,2026-06-30,5.4,https://data.insideairbnb.com/spain/andalucía/malaga/2026-06-30/data/listings.csv.gz
+Malaga,Sep,2026-09-28,5.3,https://data.insideairbnb.com/spain/andalucía/malaga/2026-09-28/data/listings.csv.gz
+Malaga,Dec,2026-12-11,6.0,https://data.insideairbnb.com/spain/andalucía/malaga/2026-12-11/data/listings.csv.gz
+Mallorca,Mar,2026-03-26,7.4,https://data.insideairbnb.com/spain/islas-baleares/mallorca/2026-03-26/data/listings.csv.gz
+Mallorca,Jun,2026-06-23,10.0,https://data.insideairbnb.com/spain/islas-baleares/mallorca/2026-06-23/data/listings.csv.gz
+Mallorca,Sep,2026-09-19,8.9,https://data.insideairbnb.com/spain/islas-baleares/mallorca/2026-09-19/data/listings.csv.gz
+Mallorca,Dec,2026-12-04,9.7,https://data.insideairbnb.com/spain/islas-baleares/mallorca/2026-12-04/data/listings.csv.gz
+Menorca,Mar,2026-03-31,1.7,https://data.insideairbnb.com/spain/islas-baleares/menorca/2026-03-31/data/listings.csv.gz
+Menorca,Jun,2026-06-30,2.3,https://data.insideairbnb.com/spain/islas-baleares/menorca/2026-06-30/data/listings.csv.gz
+Menorca,Sep,2026-09-28,2.1,https://data.insideairbnb.com/spain/islas-baleares/menorca/2026-09-28/data/listings.csv.gz
+Menorca,Dec,2026-12-07,2.2,https://data.insideairbnb.com/spain/islas-baleares/menorca/2026-12-07/data/listings.csv.gz
+Munich,Mar,2026-03-30,1.9,https://data.insideairbnb.com/germany/bv/munich/2026-03-30/data/listings.csv.gz
+Munich,Jun,2026-06-29,3.4,https://data.insideairbnb.com/germany/bv/munich/2026-06-29/data/listings.csv.gz
+Munich,Sep,2026-09-23,3.8,https://data.insideairbnb.com/germany/bv/munich/2026-09-23/data/listings.csv.gz
+Munich,Dec,2026-12-06,3.6,https://data.insideairbnb.com/germany/bv/munich/2026-12-06/data/listings.csv.gz
+Pays Basque,Mar,2026-03-26,6.4,https://data.insideairbnb.com/france/pyrénées-atlantiques/pays-basque/2026-03-26/data/listings.csv.gz
+Pays Basque,Jun,2026-06-23,6.9,https://data.insideairbnb.com/france/pyrénées-atlantiques/pays-basque/2026-06-23/data/listings.csv.gz
+Pays Basque,Sep,2026-09-19,6.6,https://data.insideairbnb.com/france/pyrénées-atlantiques/pays-basque/2026-09-19/data/listings.csv.gz
+Pays Basque,Dec,2026-12-04,6.9,https://data.insideairbnb.com/france/pyrénées-atlantiques/pays-basque/2026-12-04/data/listings.csv.gz
+Rome,Mar,2026-03-24,17.9,https://data.insideairbnb.com/italy/lazio/rome/2026-03-24/data/listings.csv.gz
+Rome,Jun,2026-06-20,21.8,https://data.insideairbnb.com/italy/lazio/rome/2026-06-20/data/listings.csv.gz
+Rome,Sep,2026-09-17,22.0,https://data.insideairbnb.com/italy/lazio/rome/2026-09-17/data/listings.csv.gz
+Rome,Dec,2026-12-05,25.2,https://data.insideairbnb.com/italy/lazio/rome/2026-12-05/data/listings.csv.gz
+Seville,Mar,2026-03-31,4.0,https://data.insideairbnb.com/spain/andalucía/sevilla/2026-03-31/data/listings.csv.gz
+Seville,Jun,2026-06-30,5.2,https://data.insideairbnb.com/spain/andalucía/sevilla/2026-06-30/data/listings.csv.gz
+Seville,Sep,2026-09-25,4.6,https://data.insideairbnb.com/spain/andalucía/sevilla/2026-09-25/data/listings.csv.gz
+Seville,Dec,2026-12-07,5.3,https://data.insideairbnb.com/spain/andalucía/sevilla/2026-12-07/data/listings.csv.gz
+Stockholm,Mar,2026-03-31,1.4,https://data.insideairbnb.com/sweden/stockholms-län/stockholm/2026-03-31/data/listings.csv.gz
+Stockholm,Jun,2026-06-30,2.6,https://data.insideairbnb.com/sweden/stockholms-län/stockholm/2026-06-30/data/listings.csv.gz
+Stockholm,Sep,2026-09-25,2.4,https://data.insideairbnb.com/sweden/stockholms-län/stockholm/2026-09-25/data/listings.csv.gz
+Stockholm,Dec,2026-12-06,2.5,https://data.insideairbnb.com/sweden/stockholms-län/stockholm/2026-12-06/data/listings.csv.gz
+Trentino,Mar,2026-03-31,4.3,https://data.insideairbnb.com/italy/trentino-alto-adige-südtirol/trentino/2026-03-31/data/listings.csv.gz
+Trentino,Jun,2026-06-30,5.4,https://data.insideairbnb.com/italy/trentino-alto-adige-südtirol/trentino/2026-06-30/data/listings.csv.gz
+Trentino,Sep,2026-09-28,5.4,https://data.insideairbnb.com/italy/trentino-alto-adige-südtirol/trentino/2026-09-28/data/listings.csv.gz
+Trentino,Dec,2026-12-11,6.7,https://data.insideairbnb.com/italy/trentino-alto-adige-südtirol/trentino/2026-12-11/data/listings.csv.gz
+Venice,Mar,2026-03-19,4.4,https://data.insideairbnb.com/italy/veneto/venice/2026-03-19/data/listings.csv.gz
+Venice,Jun,2026-06-15,5.3,https://data.insideairbnb.com/italy/veneto/venice/2026-06-15/data/listings.csv.gz
+Venice,Sep,2026-09-16,5.5,https://data.insideairbnb.com/italy/veneto/venice/2026-09-16/data/listings.csv.gz
+Venice,Dec,2026-12-01,5.6,https://data.insideairbnb.com/italy/veneto/venice/2026-12-01/data/listings.csv.gz
+Vienna,Mar,2026-03-24,4.0,https://data.insideairbnb.com/austria/vienna/vienna/2026-03-24/data/listings.csv.gz
+Vienna,Jun,2026-06-20,7.3,https://data.insideairbnb.com/austria/vienna/vienna/2026-06-20/data/listings.csv.gz
+Vienna,Sep,2026-09-17,6.5,https://data.insideairbnb.com/austria/vienna/vienna/2026-09-17/data/listings.csv.gz
+Vienna,Dec,2026-12-02,7.3,https://data.insideairbnb.com/austria/vienna/vienna/2026-12-02/data/listings.csv.gz
+Zurich,Mar,2026-03-30,1.0,https://data.insideairbnb.com/switzerland/zürich/zurich/2026-03-30/data/listings.csv.gz
+Zurich,Jun,2026-06-30,1.6,https://data.insideairbnb.com/switzerland/zürich/zurich/2026-06-30/data/listings.csv.gz
+Zurich,Sep,2026-09-25,1.6,https://data.insideairbnb.com/switzerland/zürich/zurich/2026-09-25/data/listings.csv.gz
+Zurich,Dec,2026-12-06,1.7,https://data.insideairbnb.com/switzerland/zürich/zurich/2026-12-06/data/listings.csv.gz

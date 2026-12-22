@@ -1,0 +1,64 @@
+model,city,cluster,r2,error_pct,level
+Global,Amsterdam,Northern & central cities,0.6591,28.6035,5.6083
+Global,Athens,Warm southern cities,0.5242,32.9751,4.6061
+Global,Bergamo,Regional getaways,0.3103,36.0609,4.8677
+Global,Bordeaux,Northern & central cities,0.7445,32.5605,4.7808
+Global,Copenhagen,Northern & central cities,0.5632,28.6524,5.2859
+Global,Costa Brava,Regional getaways,0.62,36.6236,5.1608
+Global,Crete,Island resorts,0.6674,40.7799,4.9299
+Global,Edinburgh,Northern & central cities,0.7089,28.7942,5.519
+Global,Lisbon,Northern & central cities,0.7074,31.7139,5.0705
+Global,Malaga,Warm southern cities,0.6561,30.3357,5.0919
+Global,Mallorca,Island resorts,0.6822,40.9672,5.6704
+Global,Menorca,Island resorts,0.575,37.1042,5.7023
+Global,Munich,Northern & central cities,0.5772,44.1459,5.1866
+Global,Pays Basque,Regional getaways,0.6958,36.4644,5.1251
+Global,Rome,Warm southern cities,0.5763,30.9845,5.0644
+Global,Seville,Warm southern cities,0.4417,33.668,4.5316
+Global,Stockholm,Northern & central cities,0.6994,35.4978,5.0668
+Global,Trentino,Regional getaways,0.339,35.3532,5.2323
+Global,Venice,Warm southern cities,0.6348,30.9992,5.2154
+Global,Vienna,Northern & central cities,0.6203,31.9626,4.8471
+Global,Zurich,Northern & central cities,0.5586,35.0455,5.2403
+Cluster only,Amsterdam,Northern & central cities,0.6679,27.7776,5.5734
+Cluster only,Athens,Warm southern cities,0.5041,34.2167,4.5916
+Cluster only,Bergamo,Regional getaways,0.3585,33.7399,4.934
+Cluster only,Bordeaux,Northern & central cities,0.7653,30.7697,4.7251
+Cluster only,Copenhagen,Northern & central cities,0.5923,27.3249,5.349
+Cluster only,Costa Brava,Regional getaways,0.6056,36.1487,4.9653
+Cluster only,Crete,Island resorts,0.6617,42.2953,5.2643
+Cluster only,Edinburgh,Northern & central cities,0.7045,29.3579,5.534
+Cluster only,Lisbon,Northern & central cities,0.6659,33.9464,4.9446
+Cluster only,Malaga,Warm southern cities,0.5859,33.5787,5.1135
+Cluster only,Mallorca,Island resorts,0.6361,44.9496,5.7275
+Cluster only,Menorca,Island resorts,0.5979,34.8769,5.7888
+Cluster only,Munich,Northern & central cities,0.5856,43.9461,5.2341
+Cluster only,Pays Basque,Regional getaways,0.6199,41.247,5.2051
+Cluster only,Rome,Warm southern cities,0.5652,31.6341,5.0819
+Cluster only,Seville,Warm southern cities,0.4292,34.548,4.5682
+Cluster only,Stockholm,Northern & central cities,0.6724,37.9096,4.9874
+Cluster only,Trentino,Regional getaways,0.2596,38.0392,5.1159
+Cluster only,Venice,Warm southern cities,0.6433,30.8572,5.2331
+Cluster only,Vienna,Northern & central cities,0.6425,30.5624,4.7721
+Cluster only,Zurich,Northern & central cities,0.5827,33.6545,5.1959
+Random cities,Amsterdam,Northern & central cities,0.6109,30.7868,5.7378
+Random cities,Athens,Warm southern cities,0.5042,33.7188,4.4828
+Random cities,Bergamo,Regional getaways,-0.0327,49.6481,4.9945
+Random cities,Bordeaux,Northern & central cities,0.7463,32.1723,4.7903
+Random cities,Copenhagen,Northern & central cities,0.5142,30.4264,5.3252
+Random cities,Costa Brava,Regional getaways,0.5699,38.1812,4.9811
+Random cities,Crete,Island resorts,0.4943,53.6888,4.8051
+Random cities,Edinburgh,Northern & central cities,0.6801,29.2985,5.6021
+Random cities,Lisbon,Northern & central cities,0.6349,35.5518,4.9147
+Random cities,Malaga,Warm southern cities,0.556,33.7628,4.9363
+Random cities,Mallorca,Island resorts,0.4123,59.4673,5.871
+Random cities,Menorca,Island resorts,0.2575,53.1226,5.4717
+Random cities,Munich,Northern & central cities,0.5443,45.9299,5.1746
+Random cities,Pays Basque,Regional getaways,0.6384,39.462,5.0528
+Random cities,Rome,Warm southern cities,0.4266,38.2093,5.166
+Random cities,Seville,Warm southern cities,0.4249,35.98,4.7121
+Random cities,Stockholm,Northern & central cities,0.6442,39.9525,5.261
+Random cities,Trentino,Regional getaways,0.2696,36.6578,5.4405
+Random cities,Venice,Warm southern cities,0.5099,37.6985,5.3149
+Random cities,Vienna,Northern & central cities,0.618,32.0475,4.7364
+Random cities,Zurich,Northern & central cities,0.5868,33.7427,5.1878

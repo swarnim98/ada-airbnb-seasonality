@@ -1,0 +1,5 @@
+cluster,cities,listings,median_price_eur,entire_home,median_guests,median_bedrooms,houses_villas
+Island resorts,3,39648,220.63,0.919,4.0,2.0,0.544
+Regional getaways,4,38613,177.0,0.894,4.0,2.0,0.263
+Warm southern cities,5,73001,148.67,0.821,4.0,1.0,0.061
+Northern & central cities,9,77357,165.409,0.793,3.0,1.0,0.106

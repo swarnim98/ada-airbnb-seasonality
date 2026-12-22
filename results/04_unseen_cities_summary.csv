@@ -1,0 +1,4 @@
+model,median_R2,min_R2,max_R2,typical_error_pct
+Ridge,0.5387,0.3067,0.7175,35.6106
+Gradient boosting,0.6203,0.3103,0.7445,33.668
+Baseline: GB on raw log price,0.5769,0.2966,0.7479,34.191
