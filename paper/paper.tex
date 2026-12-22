@@ -1,0 +1,824 @@
+% What drives Airbnb prices, and do the drivers hold across cities and seasons?
+% Semester project, Advanced Data Analytics, HEC Lausanne (UNIL), Autumn 2026.
+%
+% Compiled in Overleaf with the SIAM journal template
+% (https://www.overleaf.com/latex/templates/template-for-siam-journals/cbbdwqgfhrkd).
+% If the template's class file has another date (siamart171218.cls in the 2018 template), change the
+% \documentclass line to that name. Figures are read from figures/ (Overleaf) or ../figures/
+% (repository); every figure is drawn by code/06_figures.ipynb, and every number in the text
+% comes from the tables in results/ (Nuvolos run, commit 3d2d12d).
+\documentclass[onefignum,onetabnum]{siamart171218}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{cleveref}
+\graphicspath{{figures/}{../figures/}}
+% Tighter spacing around figures and tables (layout only)
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+
+\title{What drives Airbnb prices, and do the drivers hold across cities and
+seasons? Evidence from 21 European destinations\thanks{Semester project, Advanced Data
+Analytics, HEC Lausanne, Autumn 2026. Code, results and instructions:
+\url{https://github.com/swarnim98/ada-airbnb-seasonality}.}}
+
+\author{Swarnima Dhabriya\thanks{Faculty of Business and Economics (HEC),
+University of Lausanne, Switzerland.}}
+
+\headers{Airbnb price drivers across cities and seasons}{S. Dhabriya}
+
+\begin{document}
+\maketitle
+
+% ===========================================================================
+\begin{abstract}
+This paper asks which listing characteristics drive Airbnb prices and whether these
+drivers hold across cities and seasons. It uses Inside Airbnb data for 21 European cities
+and regions, each observed in March, June, September and December 2026 (861,391 priced
+listing-snapshots). Because price levels differ almost fourfold between cities, the models
+predict a listing's price \emph{relative to its city's typical listing}. A gradient-boosting
+model explains 70\% of this within-city variation for new listings in known cities (64\%
+when whole hosts are held out) and a median 62\% in cities it has never seen, against
+54\% for ridge regression. Size and the length of the quoted stay dominate; location within
+the city, guest ratings and amenities follow. Principal component analysis and clustering
+group the cities into four exploratory destination types (island resorts, regional
+getaways, warm southern cities, northern and central cities) on which k-means and Ward
+clustering agree exactly, although the separation is weak (silhouette 0.21). Training
+only on cities of the same type does not beat training on all cities ($p=0.41$), but it
+does beat training on equally many random cities (17 of 21 cities, $p=0.003$). A model
+trained in June loses about 0.1 of $R^2$ in the other seasons. Following the same listings
+through the year, destination types explain 46\% of the city differences in seasonal price
+patterns (permutation test, $p=0.0002$) but not the differences in price level ($p=0.14$):
+the type of destination tells \emph{when} a listing is expensive rather than \emph{how}
+expensive it is. The paper closes with implications for hosts and for budget travellers.
+\end{abstract}
+
+\begin{keywords}
+Airbnb, hedonic pricing, seasonality, gradient boosting, ridge regression, principal
+component analysis, clustering, fixed effects
+\end{keywords}
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Short-term rentals are now a large part of the accommodation supply in European tourist
+destinations, and their nightly prices matter to the travellers who pay them, to the hosts
+who set them and to the cities that regulate them. A large literature explains Airbnb
+prices with the characteristics of the listing: its size, location, reviews and amenities.
+Most of these studies look at one city, or pool several cities, at one point in time. Two
+questions are therefore rarely asked together. First, do the \emph{same} characteristics
+drive prices in very different places, a Mediterranean island and a northern capital?
+Second, do they hold through the year, when demand in these places peaks at different
+times?
+
+These questions have practical weight. A host who copies pricing advice written for
+another city, a platform that wants a pricing tool for a new market, and a traveller who
+plans a trip on a budget all implicitly assume that what makes a listing expensive in one
+place and season carries over to another. If it does not, local data and local knowledge
+are worth more than any general rule.
+
+This project tests that assumption on 21 European cities and regions (islands, coastal
+and mountain regions, warm southern and northern cities), each observed in four snapshots
+of 2026. (i)~The cities are grouped into destination types by the amenities their listings
+offer (PCA, k-means and Ward clustering, without prices). (ii)~Ridge regression and
+gradient boosting learn what makes a listing dearer than the typical listing of its city,
+and are tested on new listings, unseen cities, cities of the same type and other seasons.
+(iii)~A fixed-effects regression follows the same listings through the year, and a
+permutation test asks whether the destination types explain their seasonal patterns.
+
+The findings are mixed, and the negative ones are as informative as the positive ones.
+\Cref{sec:question} states the question and reviews the literature,
+\cref{sec:method} describes the methods, \cref{sec:data} the data and
+\cref{sec:implementation} the implementation. \Cref{sec:results} reports the results and
+their implications for hosts and travellers, and \cref{sec:conclusion} concludes.
+
+% ===========================================================================
+\section{The research question and the relevant literature}
+\label{sec:question}
+
+\textbf{Research question.} \emph{What drives Airbnb listing prices, and do these drivers
+hold across cities and seasons?} It is split into four testable sub-questions:
+\begin{enumerate}
+\item[Q1.] How much of the price difference between listings of the same city can
+listing characteristics explain, and which characteristics matter most?
+\item[Q2.] Does a model learned in some cities explain prices in a city it has never
+seen, and does it help to learn only from cities of the same destination type?
+\item[Q3.] Does a model learned in June hold in March, September and December?
+\item[Q4.] Do cities of the same destination type share the same seasonal price
+pattern, and the same price level?
+\end{enumerate}
+For each sub-question a negative answer is a possible outcome; the null hypotheses are
+stated with the tests in \cref{sec:method}.
+
+\textbf{Hedonic pricing of short-term rentals.} The hedonic approach treats the price of a
+differentiated good as the sum of implicit prices of its characteristics
+\cite{rosen1974}. Applied to Airbnb, it consistently finds that size (guests, bedrooms,
+bathrooms), room type and location are the strongest price determinants, while reviews,
+host attributes and amenities have smaller and less stable effects. Wang and Nicolau
+\cite{wang2017} estimate price determinants on listings from 33 cities and find
+significant effects of host, site, amenity, rental-rule and review attributes. Gibbs et
+al.\ \cite{gibbs2018hedonic} apply a hedonic model to Canadian cities, Chen and Xie
+\cite{chen2017} to Austin, and Teubner et al.\ \cite{teubner2017} and Ert et al.\
+\cite{ert2016} study how reputation and host photos are priced. Deboosere et al.\
+\cite{deboosere2019} show that professional (multi-listing) hosts charge and earn more in
+New York, and Kwok and Xie \cite{kwok2019} that multi-unit hosts price differently from
+single-unit hosts. These studies mostly pool cities and estimate one set of coefficients,
+or estimate city-specific models; they rarely test whether a model estimated in some
+cities \emph{predicts} prices in others.
+
+\textbf{Seasonality and dynamic pricing.} Tourism demand is strongly seasonal
+\cite{butler2001}, and hotel prices follow it. For Airbnb, Gibbs et al.\
+\cite{gibbs2018dynamic} find that many hosts adjust their prices little over time
+compared with hotels, and Voltes-Dorta and S\'anchez-Medina \cite{voltes2020} show that
+price drivers differ by season and location within one city. Comparisons of seasonal
+patterns \emph{across} destination types, using the same listings over time, are rare.
+
+\textbf{Machine learning and validation.} Most hedonic studies use linear regression.
+Tree ensembles such as gradient boosting \cite{friedman2001,ke2017} capture non-linear
+effects and interactions without specifying them, at the cost of interpretability, which
+permutation importance and partial dependence partly restore
+\cite{breiman2001,fisher2019}. When observations are grouped (here, listings within cities
+and hosts), random train/test splits overstate out-of-sample accuracy, and grouped
+validation is recommended \cite{roberts2017}. This project adds to the literature by
+(a)~testing the transfer of price drivers to whole unseen cities with grouped validation,
+(b)~defining destination types from data rather than by assumption, and (c)~comparing the
+seasonal patterns of the same listings across these types.
+
+% ===========================================================================
+\section{The methodology applied}
+\label{sec:method}
+
+\subsection{Destination types: PCA and clustering}
+Each city $c$ is described by a vector $s_c \in [0,1]^{31}$: the share of its June
+listings that offer each of 31 ``destination'' amenities (pool, sea view, beach access,
+air conditioning, elevator, paid parking, workspace, pets allowed, \dots). Amenities that
+mostly reflect national rules (smoke and CO alarms, bidets) or that nearly every listing
+has (kitchen, heating, TV) are excluded, so that the groups describe the kind of place
+rather than the country, and no price enters the clustering. Each share is standardised
+across the 21 cities. PCA shows which contrasts separate the cities. k-means (50 random
+starts) and Ward hierarchical clustering \cite{ward1963} are run for $k=2,\dots,7$, and
+$k$ is chosen with the within-cluster sum of squares (elbow), the silhouette
+\cite{rousseeuw1987} and the adjusted Rand index (ARI) \cite{hubert1985} between k-means
+and Ward. Stability is checked by repeating the clustering with the listings of the other
+three snapshots and with $k=5$.
+
+\subsection{The city-relative price target}
+Let $y_i=\log p_i$ be the log nightly price in EUR of listing $i$ in city $c(i)$, and
+$m_c$ the median of $y$ over the \emph{training} listings of city $c$. The models predict
+the city-relative log price
+\begin{equation}\label{eq:target}
+y_i^{*} = y_i - m_{c(i)},
+\end{equation}
+that is, how much more or less expensive a listing is than the typical listing of its
+city. The city name and the coordinates are not features. Without \cref{eq:target}, a
+model would credit city price levels to features that happen to be common in expensive
+cities (pools in Mallorca), and it could not be applied to a new city. The models
+therefore do not predict absolute prices; the city level is a separate, simple quantity.
+
+\textbf{Scoring a city the model has not seen.} Its median $m_c$ is unknown. A random
+10\% \emph{calibration} sample $C$ of the city's listings sets its level,
+$\hat\ell_c = \operatorname{median}_{i\in C}(y_i-\hat y^{*}_i)$, and the prediction
+$\hat y^{*}_i+\hat\ell_c$ is scored on the other 90\% only. City medians used in training
+are always computed from training listings only, so no information from the evaluation
+listings enters the model. All scores are $R^2$ \emph{within a city}: predicting every
+listing at the city's level scores~0. Errors are also reported as a typical percentage
+price error, $100(\exp(\text{MAE}_{\log})-1)$.
+
+\subsection{Models}
+\textbf{Ridge regression} \cite{hoerl1970} is the linear baseline: it minimises
+$\sum_i (y_i^*-x_i^\top\beta)^2+\lambda\|\beta\|^2$, with $\lambda$ chosen by
+cross-validation over $10^{-2},\dots,10^{4}$. Skewed counts (nights, reviews, distances)
+enter as $\log(1+x)$, missing values are imputed by the median with a ``was missing''
+indicator, numeric features are standardised and categories one-hot encoded.
+\textbf{Gradient boosting} \cite{friedman2001} adds shallow regression trees one at a
+time, each fitted to the residuals of the current model; the histogram-based
+implementation \cite{ke2017,pedregosa2011} handles missing values and categories itself.
+It extends the boosting idea seen in the course (AdaBoost) to regression. The number of
+trees is set by early stopping on 10\% of the training data, and tree size and minimum leaf
+size are tuned on a small grid by grouped 3-fold cross-validation \emph{by city}, so that
+the tuning already rewards transfer to unseen cities.
+
+\subsection{Tests}
+\begin{itemize}
+\item \textbf{Known cities} (Q1): random 80/20 split of listings. As a robustness check,
+the split is repeated by \emph{host}, so that all listings of a host are on the same side;
+multi-listing hosts often post near-identical flats, which a random split would place on
+both sides.
+\item \textbf{Unseen cities} (Q2): leave one city out. Each of the 21 cities is held out
+in turn, the models are trained on the other 20 and scored as above. A baseline
+gradient-boosting model trained on the raw log price (without \cref{eq:target}) shows
+whether removing city levels helps transfer.
+\item \textbf{Drivers} (Q1): permutation importance \cite{breiman2001,fisher2019} on the
+held-out city (the drop in $R^2$ when one feature is shuffled), averaged over the 21
+cities and summed over eight feature families; partial dependence and amenity premiums
+(the predicted price with an amenity switched on versus off, on the city-relative scale)
+from a final model on all listings. These are model-estimated associations, not causal
+effects.
+\item \textbf{Similar cities} (Q2): for each held-out city, three training sets:
+\emph{Global} (all 20 other cities), \emph{Cluster only} (the other cities of its
+destination type) and \emph{Random cities} (as many cities as Cluster only, drawn at
+random; five draws, median score). Random cities holds the number of training cities
+fixed, so Cluster only versus Random isolates the effect of similarity. Comparisons are
+paired by city and tested with the Wilcoxon signed-rank test \cite{wilcoxon1945};
+H$_0$: no difference in within-city $R^2$.
+\item \textbf{Other seasons} (Q3): a model trained on 80\% of the June listings (split by
+listing) is applied to the other 20\% in every snapshot. Each city-season is calibrated
+separately from its own 10\% sample and scored on the remaining 90\%, so a change in a
+city's overall price level is not counted as error; only a change in what makes a listing
+dearer than its neighbours is.
+\end{itemize}
+
+\subsection{Seasonality of the same listings}
+Each snapshot quotes the price of the listing's next bookable stay, which can be months
+away for a listing closed in winter. Only quotes for stays starting within 30 days of the
+snapshot are therefore used, so that each price belongs to its season. For each city a
+fixed-effects regression is estimated on listings observed in at least two seasons:
+\begin{equation}\label{eq:fe}
+y_{it} = \alpha_i + \sum_{s\in\{\text{Jun,Sep,Dec}\}}\gamma_s D_{s,t}
++ \beta_1 \log n_{it} + \beta_2 \log(1+\ell_{it}) + \varepsilon_{it},
+\end{equation}
+where $\alpha_i$ is a listing effect (removed by the within transformation), $D_{s,t}$
+are season dummies (March is the reference), $n_{it}$ is the number of nights quoted and
+$\ell_{it}$ the days until check-in. Because each listing is compared only with itself,
+differences in size, quality and location cannot drive the result. The seasonal index of
+season $s$ is $100\,(\exp(\gamma_s-\bar\gamma)-1)$ with $\gamma_{\text{Mar}}=0$, the
+price of the same listing relative to its average over the four seasons. Confidence
+intervals come from a cluster bootstrap that resamples whole listings \cite{cameron2008}
+(1,000 resamples).
+
+To test whether destination types explain the seasonal patterns, the share of the
+between-city variance of the four-season index explained by the clusters (between-cluster
+over total sum of squares) is compared with its distribution when the 21 cities are
+shuffled between clusters of the same sizes (10,000 permutations, $p=(b+1)/(m+1)$ with $b$
+the number of shuffles at least as extreme and $m$ the number of shuffles
+\cite{phipson2010}). The same test is applied to the cities' June median log price.
+H$_0$: the clusters explain no more than a random grouping of cities.
+
+% ===========================================================================
+\section{The data set: its source and how it was cleaned}
+\label{sec:data}
+
+\textbf{Source.} The data are the \emph{detailed listings} files of Inside Airbnb
+\cite{insideairbnb}, which publishes regular snapshots of all Airbnb listings of a city,
+scraped from the public website (licence CC BY 4.0). Each file has one row per listing and
+about 75 columns: price, room and property type, capacity, amenities (free text), booking
+rules, availability, reviews and ratings, host information and coordinates. The project
+uses 21 European cities and regions (\cref{tab:data}) and four snapshots of 2026,
+scraped in the second half of March, June and September and in early December: 84 files,
+about 0.6 GB compressed. The cities were chosen so that every city has prices in all four
+snapshots and that all kinds of destination are represented; cities whose March or
+December files have no prices (e.g.\ Berlin, Florence, Barcelona) and very large regions
+(London, Paris) were excluded.
+
+\textbf{What a price is.} Inside Airbnb shows every price with a ``\$'' sign, but the
+amounts are in local currency. Prices in GBP, CHF, DKK and SEK were converted to EUR with
+the ECB reference rate of the scrape month. The price is the nightly rate Airbnb quoted
+for the listing's \emph{next bookable stay}, usually one to two weeks after the scrape and
+for two to four nights. Its lead time and length vary, which is why both enter the models
+as features and the seasonal model as controls.
+
+\textbf{Cleaning.} Rows without a price were dropped: Inside Airbnb leaves the price empty
+when no stay can be quoted, which affects 17\% of the rows. Prices below 10 or above
+5,000 EUR per night (1,034 rows) were dropped as placeholders or errors. No listing had
+zero capacity, and no duplicate ids remained. \Cref{tab:data} summarises the result.
+
+\begin{table}[tbhp]
+\caption{Data after cleaning. Top: rows per snapshot. Bottom: the 21 cities and regions
+by destination type (\cref{sec:results}), with their June 2026 median nightly price in
+EUR.}
+\label{tab:data}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Snapshot & Rows & With a price & Kept after cleaning \\
+\midrule
+March 2026     & 214,125 & 198,121 & 197,906 \\
+June 2026      & 276,541 & 228,997 & 228,619 \\
+September 2026 & 277,107 & 220,388 & 220,165 \\
+December 2026  & 269,132 & 214,919 & 214,701 \\
+\midrule
+All            & 1,036,905 & 862,425 & 861,391 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+\toprule
+Type & Cities (June median, EUR) \\
+\midrule
+Island resorts & Crete (150), Menorca (320), Mallorca (395) \\
+Regional getaways & Bergamo (124), Pays Basque (152), Trentino (165), Costa Brava (219) \\
+Warm southern cities & Athens (105), Seville (107), Rome (162), Malaga (169), Venice (202) \\
+Northern \& central & Bordeaux (108), Vienna (119), Lisbon (136), Munich (146), Stockholm
+(177), Zurich (197), Copenhagen (226), Edinburgh (267), Amsterdam (291) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Features.} Eighty-six features were built per listing, in eight families:
+\emph{size} (guests, bedrooms, beds, bathrooms parsed from text, shared bathroom);
+\emph{property type} (room type, and about 100 Airbnb property types grouped into seven);
+\emph{booking rules and availability} (minimum and maximum nights, availability over 30
+and 365 days, licence, the length of the quoted stay and the days until check-in);
+\emph{reviews} (counts, reviews per month, estimated occupancy, days since the first and
+last review); \emph{guest ratings} (seven scores); \emph{host} (superhost, verified,
+photo, years active, number of listings); \emph{location within the city} (listings within
+1~km, the same relative to the city's maximum, distance to the densest point); and 50
+\emph{amenity} flags extracted from the free-text amenity lists with regular expressions,
+plus their count. Location is expressed relative to the city so that it means the same
+everywhere. Ratings are missing for listings without reviews (handled as described in
+\cref{sec:method}). Prices are strongly right-skewed and roughly symmetric on a log scale,
+so all models use the log price. The price models use the June snapshot with a random
+sample of at most 2,000 listings per city (42,000 listings) to fit the workspace; the
+seasonality analysis uses all listings with a near-term quote in at least two seasons
+(194,945 listings, 609,524 observations).
+
+% ===========================================================================
+\section{The implementation}
+\label{sec:implementation}
+
+The project is implemented in Python with pandas, NumPy, SciPy, scikit-learn
+\cite{pedregosa2011} and matplotlib, in six Jupyter notebooks, one per stage (download, cleaning, clustering, price models,
+seasonality, figures), each reading only what earlier notebooks saved; every figure in this
+paper is drawn from the saved result tables. Shared code (city list, exchange rates,
+feature and cleaning rules) is in \texttt{helpers.py}. All random steps use a fixed seed (42).
+
+Everything was run on the course's Nuvolos workspace (1 CPU, 4 GB of memory). This shaped
+several choices: the price models use at most 2,000 listings per city; the
+gradient-boosting grid has six settings (15, 31 or 63 leaf nodes; a minimum leaf size of
+20 or 50; learning rate 0.1) rather than a large search; early stopping sets the number of
+trees; and the random-city control uses five draws per city. The best setting was 15 leaf
+nodes and a minimum of 50 listings per leaf (cross-validated $R^2$ on unseen cities 0.624;
+all six settings lie within 0.616--0.624, so the result is not sensitive to this choice).
+After the
+download (5--20 minutes, depending on the connection), the pipeline runs in about 35
+minutes on the workspace, most of it in \texttt{04\_model\_prices} (about 30 minutes;
+peak memory about 1~GB). The README gives run order and times;
+\texttt{requirements.txt} the package versions.
+
+% ===========================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Destination types}
+The first two principal components explain 49\% and 16\% of the variation in amenity
+shares between cities (\cref{fig:pca}). PC1 contrasts holiday homes (pool, BBQ, garden,
+sun loungers) with city flats (paid parking, elevator, workspace, self check-in); PC2
+contrasts warm places (air conditioning, mosquito nets) with cool ones (sauna, lake
+access, fireplace). \Cref{tab:k} shows the choice of $k$. The silhouette is highest at
+$k=2$, which only repeats PC1. From $k=4$ on, k-means and Ward give identical groups
+(ARI~$=1$), whereas at $k=2$ and 3 they disagree, and the within-cluster sum of squares
+falls steeply up to $k=4$ and more slowly after. With $k=4$ every cluster keeps at least
+three cities. The four types are \emph{island resorts} (Crete, Mallorca, Menorca; pools in
+65\% of listings, air conditioning in 88\%), \emph{regional getaways} (Bergamo, Costa
+Brava, Pays Basque, Trentino; free parking, pets allowed, mountain views), \emph{warm
+southern cities} (Athens, Malaga, Rome, Seville, Venice; air conditioning in 95\%,
+elevators) and \emph{northern and central cities} (Amsterdam, Bordeaux, Copenhagen,
+Edinburgh, Lisbon, Munich, Stockholm, Vienna, Zurich; paid parking, workspaces, little
+air conditioning).
+
+\begin{table}[tbhp]
+\caption{Choosing the number of destination types (k-means on 21 cities $\times$ 31
+standardised amenity shares).}
+\label{tab:k}
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & Within-cluster SS & Silhouette & ARI with Ward & Smallest cluster \\
+\midrule
+2 & 386.7 & 0.40 & 0.47 & 4 \\
+3 & 296.7 & 0.22 & 0.44 & 4 \\
+\textbf{4} & \textbf{242.6} & \textbf{0.21} & \textbf{1.00} & \textbf{3} \\
+5 & 206.8 & 0.19 & 1.00 & 3 \\
+6 & 177.4 & 0.20 & 1.00 & 2 \\
+7 & 152.7 & 0.18 & 1.00 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=0.55\textwidth]{03_pca_map.png}
+\caption{The 21 cities on the first two principal components of their amenity shares,
+coloured by k-means cluster ($k=4$). Arrows show the amenities with the largest loadings.
+Islands lie far to the right (holiday homes), warm cities at the top, northern cities at
+the bottom left.}
+\label{fig:pca}
+\end{figure}
+
+The grouping is stable but only weakly separated. Repeating the clustering with the
+March, September or December listings gives the same groups except for Vienna, a
+borderline city that moves to the warm southern cities (ARI 0.84); with $k=5$ the four
+groups stay intact and only the northern group splits in two. A silhouette of 0.21,
+however, means that destinations form a continuum. The four types are therefore treated as
+\emph{exploratory groupings}, and every claim about them below is tested against random
+groupings of cities. Notably, prices vary more within the types than between them: the
+cluster medians range only from 149 to 221 EUR, while Crete (150 EUR) and Mallorca
+(395 EUR) share a type, as do Bordeaux (108 EUR) and Amsterdam (291 EUR).
+
+\subsection{Price drivers in known and unseen cities (Q1, Q2)}
+\Cref{tab:models} summarises the price models. Within a known city,
+gradient boosting explains 70\% of the variance of the city-relative log price, with a
+typical error of 30\%, against 56\% for ridge regression and 0\% (typical error 63\%) for
+predicting every listing at its city median. When whole hosts are held out, $R^2$ falls to
+0.64 for gradient boosting and 0.52 for ridge: about 0.06 of the random-split score comes
+from near-identical listings of the same host, and 0.64 is the more honest estimate of
+accuracy on genuinely new listings.
+
+\begin{table}[tbhp]
+\caption{Within-city $R^2$ of the city-relative log price (June 2026), with the typical
+error $100(\exp(\mathrm{MAE})-1)$ in parentheses. Unseen cities: leave one city out,
+level set from a 10\% calibration sample, scored on the other 90\%; median over 21 cities
+(range).}
+\label{tab:models}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Known cities & Known cities & Unseen cities \\
+ & (random split) & (split by host) & (median, range) \\
+\midrule
+City median only & 0.00 (63\%) & -- & -- \\
+Ridge regression & 0.56 (38\%) & 0.52 (39\%) & 0.54 (0.31--0.72) \\
+Gradient boosting & \textbf{0.70} (30\%) & \textbf{0.64} (33\%) & \textbf{0.62} (0.31--0.74) \\
+GB on raw log price (baseline) & -- & -- & 0.58 (0.30--0.75) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+In a city the model has never seen, gradient boosting still explains a median 62\% of the
+within-city variance; it beats ridge regression in 20 of 21 cities. The non-linear model
+adds about 0.08 of $R^2$ over the linear one, so non-linear effects and interactions
+between features matter. Training on the city-relative target is also
+better than training on the raw log price (0.62 versus 0.58, better in 15 of 21 cities),
+confirming that city levels confound the drivers when they are not removed. Transfer is
+far from uniform, however (\cref{fig:loco}): it works well for Bordeaux, Edinburgh, Lisbon
+and Stockholm ($R^2$ of 0.70 to 0.74) and poorly for Bergamo (0.31) and Trentino (0.34),
+two regions whose rural and mountain listings plausibly have few equivalents in
+the other cities. A model trained on a city's own listings reaches a median of 0.69, so
+learning from other cities costs about 0.07 of $R^2$, and more for atypical places.
+
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=0.85\textwidth]{04_importance.png}
+\caption{Permutation importance in unseen cities: drop in within-city $R^2$ when a
+feature is shuffled, averaged over the 21 held-out cities. Left: the 20 most important
+features; right: summed by family.}
+\label{fig:importance}
+\end{figure}
+
+\Cref{fig:importance} shows what the model relies on in unseen cities. \emph{Size} accounts
+for 38\% of the total importance (the number of guests alone for the largest single drop
+in $R^2$, 0.18), \emph{booking rules and availability} for 23\% (above all the length of
+the quoted stay), \emph{location within the city} for 13\%, guest ratings for 9\%,
+property type and amenities for about 6\% each, and reviews and host characteristics for
+less than 3\% each. Partial dependence makes the directions concrete: a listing for one
+guest is about 30\% cheaper than the average listing of its city, one for seven guests
+about 28\% dearer; a one-night quote is 17\% above average and a 30-night quote 37\%
+below; listings in the sparsest areas are about 15\% cheaper than the city average and
+about 19\% cheaper than those in the densest areas. Among
+the amenities, a hot tub (+13\%), a pool (+11\%), a dishwasher (+10\%), a sauna (+7\%), a
+fireplace (+7\%) and a sea view (+6\%) carry the largest premiums. These rankings are
+fairly consistent across cities but not identical: size is the most important family in
+13 cities, booking rules in 6 and location in 2, and the median Spearman correlation
+between a city's own feature ranking and the all-city ranking is 0.47.
+
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=0.62\textwidth]{04_loco_by_city.png}
+\caption{Within-city $R^2$ for each held-out city when the model is trained on all other
+cities (Global), on the other cities of the same type (Cluster only) or on equally many
+random cities (median of five draws). City names are coloured by destination type.}
+\label{fig:loco}
+\end{figure}
+
+\subsection{Do similar destinations predict each other better? (Q2)}
+\Cref{tab:paired} and \cref{fig:loco} compare the three training sets. A model trained only
+on cities of the same destination type is \emph{not} better than the global model: it wins
+in 9 of 21 cities and the median difference is $-0.006$ ($p=0.41$). It is, however,
+clearly better than a model trained on the same number of random cities, winning in 17 of
+21 cities by a median of 0.04 ($p=0.003$). Similarity therefore carries information, but
+not more than the extra data of the global model provides. The five random draws differ by
+a median of 0.09 in $R^2$ within a city, which shows that a single random draw would have
+been an unreliable control.
+
+\begin{table}[tbhp]
+\caption{Paired comparisons over the 21 held-out cities (within-city $R^2$, Wilcoxon
+signed-rank test).}
+\label{tab:paired}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Comparison & First better in & Median difference & $p$-value \\
+\midrule
+Cluster only vs Global & 9 of 21 & $-0.006$ & 0.41 \\
+Cluster only vs Random cities & 17 of 21 & $+0.043$ & 0.003 \\
+Global vs Random cities & 20 of 21 & $+0.037$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \emph{value} of a given amenity does differ between types (\cref{fig:premium}). On
+the city-relative scale, a pool is associated with a price 23\% above comparable listings
+on islands and 22\% in warm cities, but 11\% in regional getaways; a hot tub with 19\% in
+regional getaways but 6\% in cities; air conditioning with 7\% in northern cities, where
+it is rare, and 1\% in regional getaways; beach access with 9\% in warm cities and $-4\%$
+in northern cities. Size is the leading family in every type, but booking rules matter
+more on islands and in northern cities (30\% and 28\% of importance) than in regional
+getaways (15\%), and amenities more on islands and in regional getaways (12--13\%) than
+in northern cities (5\%).
+
+
+\subsection{Do June drivers hold in other seasons? (Q3)}
+A model trained on June listings explains a median 0.69 of within-city variance for
+held-out June listings, but only 0.58 in March, 0.59 in September and 0.56 in December
+(\cref{fig:seasons}); its score is lower than in June for 18 to 19 of the 21 cities in
+each season. The drop is largest on the islands (median 0.75 in June, 0.47--0.49 in March and
+December), where the off-season supply is a different, smaller set of listings, and
+absent in the warm southern cities (0.60--0.62 in every season). The drivers thus
+hold in direction but lose about a sixth of their explanatory power out of season: a
+pricing model should be re-estimated for each season, particularly for resort
+destinations.
+
+\begin{figure}[tbhp]
+\centering
+\begin{minipage}[t]{0.52\textwidth}\centering
+\includegraphics[width=\linewidth]{04_amenity_premium_by_cluster.png}
+\caption{Amenity premiums by destination type: predicted price with the amenity minus
+without it, on the city-relative scale, from one gradient-boosting model per type (test
+listings). Associations, not causal effects.}
+\label{fig:premium}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\centering
+\includegraphics[width=\linewidth]{04_seasons.png}
+\caption{A June model applied to held-out listings in each snapshot. Dots: cities
+(calibrated separately per city and season), coloured by type; bars: medians.}
+\label{fig:seasons}
+\end{minipage}
+\end{figure}
+
+\subsection{Seasonal price patterns of the same listings (Q4)}
+\Cref{fig:profiles} shows the seasonal index from \cref{eq:fe}. The bootstrap intervals are
+narrow (median width 1.0 percentage point, largest 6.4), so the differences discussed are
+not sampling noise. The controls behave as expected: across cities, doubling the number
+of nights quoted lowers the nightly price by about 10\% (median elasticity $-0.16$), and
+stays starting a month ahead are a few per cent dearer than stays starting immediately
+(median coefficient on $\log(1+\ell)$ of 0.026).
+
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=0.95\textwidth]{05_cluster_profiles.png}
+\caption{Seasonal price index of the same listings (\% versus the listing's average over
+the four 2026 snapshots), adjusted for stay length and lead time. Thin lines: cities
+(named if their swing exceeds 20 points); thick lines: cluster medians.}
+\label{fig:profiles}
+\end{figure}
+
+Each destination type has its own shape. On the islands the same listing cost about 31\%
+more than its yearly average in June (Menorca +56\%) and 11--13\% less in March and
+December. Warm southern cities peak in September (+12\%; Venice +21\%, Rome +14\%) and are
+cheapest in December ($-13\%$); Seville is the exception, peaking in March (+37\%), when
+the snapshot covers Holy Week and the run-up to the April Fair. Northern and central cities
+are nearly flat (within $\pm4\%$) except for event peaks: Munich in September (+30\%,
+Oktoberfest) and Vienna in December (+21\%, Christmas markets). Regional getaways have a
+mild summer peak (+6\%), driven by coastal Costa Brava (+22\%).
+
+The permutation test (\cref{fig:perm}) confirms that this grouping is not an accident. The
+four types explain 46\% of the between-city variance of the seasonal profiles, against a
+median of 14\% for random groupings of the same sizes; only 1 of 10,000 shuffles reached
+46\% ($p=0.0002$). For the June price \emph{level} the types explain 27\%, which random
+groupings reach in 14\% of shuffles ($p=0.14$). Destination types thus predict the timing
+of high prices, not the price level. At the listing level the picture is similar but
+noisier: among listings with near-term quotes in both June and December, the median
+change from December to June is $+38\%$ on islands (interquartile range $+13\%$ to $+80\%$)
+against $+11\%$ to $+15\%$ elsewhere, and only 5--8\% of listings kept the same price
+within 2\%, so most hosts do change their prices with the season.
+
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=0.68\textwidth]{05_permutation_test.png}
+\caption{Permutation test: share of between-city variation explained by the destination
+types (black line) against 10,000 random groupings of the cities into groups of the same
+sizes (grey). Left: seasonal profiles ($p=0.0002$). Right: June price level ($p=0.14$).}
+\label{fig:perm}
+\end{figure}
+
+\subsection{Implications for hosts and travellers}
+The results are associations estimated from 2026 listings, not causal effects, but they
+point to several practical lessons.
+
+\textbf{For hosts.} (i)~\emph{Capacity is the main lever.} Size accounts for the largest
+share of price differences everywhere; where the space allows it, a sofa bed or an extra
+bedroom moves a listing further up its city's price distribution than any single amenity.
+(ii)~\emph{Price the stay, not only the night.} The quoted length of stay is the second
+most important driver: nightly prices fall by about 10\% for each doubling of the stay, so
+minimum-night rules and weekly discounts should be set deliberately rather than left at
+their defaults. (iii)~\emph{Invest in amenities that are valued in your type of
+destination.} A pool is associated with about 23\% higher prices on islands but 11\% in
+regional getaways; a hot tub pays most in regional getaways; air conditioning pays most
+where it is rare (northern cities). Advice copied from another kind of destination can
+mislead. (iv)~\emph{Follow your destination's season, not the calendar.} Island hosts face
+a summer peak of about +30\%, warm-city hosts an autumn peak and a December trough, and
+northern-city hosts few seasonal swings but strong event peaks (Oktoberfest, Christmas
+markets). (v)~\emph{Ratings matter more than review counts:} the location, value and
+overall ratings rank well above the number of reviews.
+
+\textbf{For budget travellers.} (i)~\emph{Choose the season by destination type.} The
+same listing on a Spanish or Greek island costs about a third less in March or
+December than in June, warm southern cities are cheapest in December and dearest in September, and
+northern cities differ little by season except during major events, which are worth
+avoiding (Munich in late September, Vienna in December, Seville in spring). Off-season
+supply on islands is thin, however: in December only 48\% of priced island listings offer
+a stay starting within the next month. (ii)~\emph{Stay longer.} Longer stays have markedly
+lower nightly prices. (iii)~\emph{Stay a little out of the centre.} Listings in the
+sparsest areas of a city are about 15--20\% cheaper than those in the densest.
+(iv)~\emph{Do not pay for features you will not use:} hot tubs, pools and sea views carry
+the largest amenity premiums.
+
+\textbf{For platforms and new markets.} A model trained on other cities and recalibrated with
+10\% of local listings explains about 60\% of price differences in a new city: a
+reasonable starting point for a new market, to be checked for atypical regions (Bergamo,
+Trentino) and re-estimated by season.
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper asked what drives Airbnb prices and whether the drivers hold across cities and
+seasons, using 861,391 priced listing-snapshots from 21 European destinations in 2026.
+Modelled relative to their city's typical listing, prices are driven mainly by size, the
+length of the quoted stay, location within the city and guest ratings; amenities, reviews
+and host characteristics matter less. These drivers transfer to unseen cities reasonably
+well (median within-city $R^2$ 0.62, against 0.69 for a city's own model), best with a
+non-linear model and a city-relative target.
+
+Several hypotheses were rejected. Models restricted to cities of the same destination type
+are no better than one global model, although they beat random subsets of cities. The
+destination types, which are robust to the clustering method and to the season but weakly
+separated, do not explain differences in price level. A June model does not hold equally
+well in other seasons. And the known-city accuracy is overstated by about 0.06 of $R^2$
+when listings of the same host are split between training and test data. The clearest
+positive result is that destination types explain the timing of high prices: islands peak
+in summer, warm southern cities in autumn, and northern cities hardly at all except for
+events.
+
+The study has limits. It covers one year, so the seasonal patterns are those of 2026, not
+proof of a pattern that repeats every year. Prices are quotes for the next bookable stay,
+not transaction prices, and listings without a quote are excluded, which removes inactive
+listings but also fully booked ones. All effects are associations; a pool may signal a
+more upmarket property rather than cause a higher price. The 21 cities are too few for
+strong claims about destination types. Natural extensions are a second year of snapshots
+to separate regular seasons from one-off events, calendar data to measure demand and
+occupancy directly, more cities per destination type, and models that let the drivers
+vary smoothly with destination characteristics rather than by discrete type.
+
+% ===========================================================================
+\appendix
+\section{Declaration of tools used}
+\label{sec:tools}
+
+\textbf{Generative AI.} \emph{Claude} (Anthropic), used through Claude Code, was used
+throughout the project: to draft and debug the Python code of the six notebooks and of
+\texttt{helpers.py} (data download, cleaning and feature construction, the clustering,
+price-model, seasonality and figure notebooks), following my specification of the research
+question, data, methods and robustness checks; to restructure the repository; and to draft
+the text of this paper and of the README from the saved results. \emph{ChatGPT} (OpenAI) was used to review the analysis plan; it
+suggested the city-relative target, the separate calibration of each city and season and
+several robustness checks (repeated random-city draws, host-grouped validation, 1,000
+bootstrap resamples). I reviewed, ran and checked all code and results on the Nuvolos
+workspace, and I take responsibility for the submitted work.
+
+\textbf{Code from other sources.} No code was copied from other repositories, forums or
+previous projects. Only published packages were used as intended (pandas, NumPy, SciPy,
+scikit-learn, matplotlib, pyarrow, Jupyter).
+
+\textbf{Data.} Inside Airbnb \cite{insideairbnb}, licence CC BY 4.0; exchange rates from
+the ECB Data Portal.
+
+% ===========================================================================
+{\small
+\begin{thebibliography}{99}
+
+\bibitem{breiman2001}
+{\sc L.~Breiman}, {\em Random forests}, Machine Learning, 45 (2001), pp.~5--32.
+
+\bibitem{butler2001}
+{\sc R.~Butler}, {\em Seasonality in tourism: Issues and implications}, in Seasonality in
+Tourism, T.~Baum and S.~Lundtorp, eds., Pergamon, Oxford, 2001, pp.~5--21.
+
+\bibitem{cameron2008}
+{\sc A.~C. Cameron, J.~B. Gelbach, and D.~L. Miller}, {\em Bootstrap-based improvements
+for inference with clustered errors}, Review of Economics and Statistics, 90 (2008),
+pp.~414--427.
+
+\bibitem{chen2017}
+{\sc Y.~Chen and K.~Xie}, {\em Consumer valuation of {Airbnb} listings: A hedonic pricing
+approach}, International Journal of Contemporary Hospitality Management, 29 (2017),
+pp.~2405--2424.
+
+\bibitem{deboosere2019}
+{\sc R.~Deboosere, D.~J. Kerrigan, D.~Wachsmuth, and A.~El-Geneidy}, {\em Location,
+location and professionalization: A multilevel hedonic analysis of {Airbnb} listing
+prices and revenue}, Regional Studies, Regional Science, 6 (2019), pp.~143--156.
+
+\bibitem{ert2016}
+{\sc E.~Ert, A.~Fleischer, and N.~Magen}, {\em Trust and reputation in the sharing
+economy: The role of personal photos in {Airbnb}}, Tourism Management, 55 (2016),
+pp.~62--73.
+
+\bibitem{fisher2019}
+{\sc A.~Fisher, C.~Rudin, and F.~Dominici}, {\em All models are wrong, but many are
+useful: Learning a variable's importance by studying an entire class of prediction models
+simultaneously}, Journal of Machine Learning Research, 20 (2019), pp.~1--81.
+
+\bibitem{friedman2001}
+{\sc J.~H. Friedman}, {\em Greedy function approximation: A gradient boosting machine},
+Annals of Statistics, 29 (2001), pp.~1189--1232.
+
+\bibitem{gibbs2018hedonic}
+{\sc C.~Gibbs, D.~Guttentag, U.~Gretzel, J.~Morton, and A.~Goodwill}, {\em Pricing in
+the sharing economy: A hedonic pricing model applied to {Airbnb} listings}, Journal of
+Travel \& Tourism Marketing, 35 (2018), pp.~46--56.
+
+\bibitem{gibbs2018dynamic}
+{\sc C.~Gibbs, D.~Guttentag, U.~Gretzel, L.~Yao, and J.~Morton}, {\em Use of dynamic
+pricing strategies by {Airbnb} hosts}, International Journal of Contemporary Hospitality
+Management, 30 (2018), pp.~2--20.
+
+\bibitem{hoerl1970}
+{\sc A.~E. Hoerl and R.~W. Kennard}, {\em Ridge regression: Biased estimation for
+nonorthogonal problems}, Technometrics, 12 (1970), pp.~55--67.
+
+\bibitem{hubert1985}
+{\sc L.~Hubert and P.~Arabie}, {\em Comparing partitions}, Journal of Classification, 2
+(1985), pp.~193--218.
+
+\bibitem{insideairbnb}
+{\sc Inside Airbnb}, {\em Detailed listings data for 21 European cities and regions,
+snapshots of March, June, September and December 2026}.
+\url{https://insideairbnb.com/get-the-data/}, licence CC BY 4.0, accessed December 2026.
+
+\bibitem{ke2017}
+{\sc G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y. Liu}, {\em
+{LightGBM}: A highly efficient gradient boosting decision tree}, in Advances in Neural
+Information Processing Systems 30, 2017, pp.~3146--3154.
+
+\bibitem{kwok2019}
+{\sc L.~Kwok and K.~L. Xie}, {\em Pricing strategies on {Airbnb}: Are multi-unit hosts
+revenue pros?}, International Journal of Hospitality Management, 82 (2019),
+pp.~252--259.
+
+\bibitem{pedregosa2011}
+{\sc F.~Pedregosa et~al.}, {\em Scikit-learn: Machine learning in {Python}}, Journal of
+Machine Learning Research, 12 (2011), pp.~2825--2830.
+
+\bibitem{phipson2010}
+{\sc B.~Phipson and G.~K. Smyth}, {\em Permutation p-values should never be zero:
+Calculating exact p-values when permutations are randomly drawn}, Statistical
+Applications in Genetics and Molecular Biology, 9 (2010), Article~39.
+
+\bibitem{roberts2017}
+{\sc D.~R. Roberts et~al.}, {\em Cross-validation strategies for data with temporal,
+spatial, hierarchical, or phylogenetic structure}, Ecography, 40 (2017), pp.~913--929.
+
+\bibitem{rosen1974}
+{\sc S.~Rosen}, {\em Hedonic prices and implicit markets: Product differentiation in pure
+competition}, Journal of Political Economy, 82 (1974), pp.~34--55.
+
+\bibitem{rousseeuw1987}
+{\sc P.~J. Rousseeuw}, {\em Silhouettes: A graphical aid to the interpretation and
+validation of cluster analysis}, Journal of Computational and Applied Mathematics, 20
+(1987), pp.~53--65.
+
+\bibitem{teubner2017}
+{\sc T.~Teubner, F.~Hawlitschek, and D.~Dann}, {\em Price determinants on {AirBnB}: How
+reputation pays off in the sharing economy}, Journal of Self-Governance and Management
+Economics, 5 (2017), pp.~53--80.
+
+\bibitem{voltes2020}
+{\sc A.~Voltes-Dorta and A.~S\'anchez-Medina}, {\em Drivers of {Airbnb} prices according
+to property/room type, season and location: A regression approach}, Journal of
+Hospitality and Tourism Management, 45 (2020), pp.~266--275.
+
+\bibitem{wang2017}
+{\sc D.~Wang and J.~L. Nicolau}, {\em Price determinants of sharing economy based
+accommodation rental: A study of listings from 33 cities on {Airbnb.com}}, International
+Journal of Hospitality Management, 62 (2017), pp.~120--131.
+
+\bibitem{ward1963}
+{\sc J.~H. Ward}, {\em Hierarchical grouping to optimize an objective function}, Journal
+of the American Statistical Association, 58 (1963), pp.~236--244.
+
+\bibitem{wilcoxon1945}
+{\sc F.~Wilcoxon}, {\em Individual comparisons by ranking methods}, Biometrics Bulletin,
+1 (1945), pp.~80--83.
+
+\end{thebibliography}
+}
+\end{document}
