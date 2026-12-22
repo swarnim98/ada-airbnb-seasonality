@@ -1,0 +1,106 @@
+city,draw,cities,r2,error_pct,level
+Amsterdam,1,"Vienna, Rome, Stockholm, Mallorca, Trentino, Lisbon, Bergamo, Menorca",0.6109,30.7868,5.7378
+Amsterdam,2,"Trentino, Menorca, Lisbon, Vienna, Bergamo, Rome, Mallorca, Copenhagen",0.6254,30.0689,5.7168
+Amsterdam,3,"Trentino, Venice, Copenhagen, Zurich, Malaga, Crete, Stockholm, Bergamo",0.6258,29.9263,5.7137
+Amsterdam,4,"Copenhagen, Edinburgh, Trentino, Venice, Rome, Pays Basque, Lisbon, Menorca",0.6448,29.1725,5.6331
+Amsterdam,5,"Crete, Vienna, Venice, Menorca, Lisbon, Edinburgh, Stockholm, Munich",0.6498,29.1808,5.6861
+Athens,1,"Crete, Malaga, Munich, Costa Brava",0.4004,38.264,4.666
+Athens,2,"Munich, Seville, Zurich, Bordeaux",0.4492,36.7431,4.583
+Athens,3,"Trentino, Seville, Stockholm, Lisbon",0.431,37.4359,4.6143
+Athens,4,"Vienna, Pays Basque, Costa Brava, Bordeaux",0.5011,33.6503,4.4129
+Athens,5,"Amsterdam, Stockholm, Seville, Vienna",0.3979,38.8812,4.5929
+Bergamo,1,"Costa Brava, Munich, Seville",0.1831,40.3978,4.9757
+Bergamo,2,"Amsterdam, Bordeaux, Menorca",0.2794,36.6516,4.9553
+Bergamo,3,"Lisbon, Rome, Pays Basque",0.3031,36.457,4.8293
+Bergamo,4,"Menorca, Stockholm, Athens",0.2575,37.9247,4.9902
+Bergamo,5,"Menorca, Athens, Vienna",0.2863,36.4075,4.9698
+Bordeaux,1,"Malaga, Zurich, Amsterdam, Lisbon, Copenhagen, Venice, Costa Brava, Crete",0.7112,34.5026,4.8057
+Bordeaux,2,"Rome, Munich, Zurich, Copenhagen, Costa Brava, Bergamo, Venice, Lisbon",0.6925,36.7264,4.726
+Bordeaux,3,"Vienna, Costa Brava, Stockholm, Menorca, Crete, Bergamo, Amsterdam, Athens",0.731,33.4462,4.7791
+Bordeaux,4,"Pays Basque, Venice, Zurich, Copenhagen, Munich, Malaga, Lisbon, Bergamo",0.7472,31.5163,4.7317
+Bordeaux,5,"Seville, Mallorca, Athens, Trentino, Venice, Costa Brava, Crete, Edinburgh",0.7188,34.3482,4.8445
+Copenhagen,1,"Zurich, Menorca, Costa Brava, Pays Basque, Munich, Bordeaux, Athens, Lisbon",0.5041,31.1735,5.2009
+Copenhagen,2,"Malaga, Venice, Bordeaux, Munich, Amsterdam, Trentino, Stockholm, Vienna",0.562,28.7279,5.3049
+Copenhagen,3,"Trentino, Venice, Menorca, Zurich, Seville, Malaga, Athens, Vienna",0.5328,29.6515,5.3002
+Copenhagen,4,"Athens, Trentino, Venice, Mallorca, Seville, Bergamo, Bordeaux, Crete",0.4991,31.3295,5.3629
+Copenhagen,5,"Stockholm, Vienna, Malaga, Lisbon, Bergamo, Amsterdam, Zurich, Bordeaux",0.6065,26.5844,5.3492
+Costa Brava,1,"Munich, Trentino, Bordeaux",0.5745,38.7827,5.0192
+Costa Brava,2,"Zurich, Crete, Seville",0.5443,39.5463,5.1321
+Costa Brava,3,"Trentino, Malaga, Mallorca",0.5683,39.432,5.2134
+Costa Brava,4,"Edinburgh, Stockholm, Amsterdam",0.4143,46.3393,5.2586
+Costa Brava,5,"Crete, Munich, Bergamo",0.5644,39.5659,5.0784
+Crete,1,"Rome, Pays Basque",0.6872,38.771,4.8951
+Crete,2,"Costa Brava, Copenhagen",0.6779,40.8846,5.1269
+Crete,3,"Rome, Seville",0.6181,44.3495,4.9505
+Crete,4,"Edinburgh, Seville",0.5785,47.1473,4.9057
+Crete,5,"Munich, Vienna",0.525,49.3764,4.6029
+Edinburgh,1,"Amsterdam, Crete, Bergamo, Bordeaux, Venice, Mallorca, Stockholm, Lisbon",0.6913,29.049,5.5675
+Edinburgh,2,"Trentino, Mallorca, Venice, Vienna, Malaga, Stockholm, Zurich, Copenhagen",0.6895,29.7198,5.5689
+Edinburgh,3,"Trentino, Stockholm, Vienna, Bergamo, Rome, Athens, Pays Basque, Copenhagen",0.6888,29.0464,5.5559
+Edinburgh,4,"Rome, Crete, Athens, Seville, Stockholm, Copenhagen, Mallorca, Costa Brava",0.6466,32.101,5.6463
+Edinburgh,5,"Amsterdam, Pays Basque, Seville, Lisbon, Athens, Bordeaux, Rome, Bergamo",0.6955,29.1468,5.6419
+Lisbon,1,"Stockholm, Copenhagen, Vienna, Malaga, Mallorca, Menorca, Pays Basque, Bergamo",0.7037,30.8045,4.9918
+Lisbon,2,"Vienna, Venice, Malaga, Copenhagen, Stockholm, Rome, Athens, Trentino",0.7157,30.5971,5.03
+Lisbon,3,"Bergamo, Vienna, Edinburgh, Zurich, Menorca, Venice, Pays Basque, Athens",0.6651,33.7911,4.978
+Lisbon,4,"Copenhagen, Vienna, Venice, Seville, Mallorca, Stockholm, Trentino, Malaga",0.6597,33.542,5.0716
+Lisbon,5,"Mallorca, Munich, Crete, Zurich, Venice, Amsterdam, Bordeaux, Athens",0.6574,34.1402,5.0137
+Malaga,1,"Amsterdam, Stockholm, Zurich, Rome",0.5501,36.2296,4.9179
+Malaga,2,"Copenhagen, Lisbon, Zurich, Seville",0.6322,31.6384,5.0134
+Malaga,3,"Trentino, Stockholm, Menorca, Vienna",0.6296,32.3009,4.9745
+Malaga,4,"Lisbon, Venice, Crete, Bergamo",0.5703,33.2224,4.9765
+Malaga,5,"Copenhagen, Lisbon, Menorca, Seville",0.6438,30.7515,5.0476
+Mallorca,1,"Vienna, Seville",0.4867,53.8608,5.3206
+Mallorca,2,"Zurich, Stockholm",0.4987,54.9811,5.7493
+Mallorca,3,"Athens, Trentino",0.5005,53.6566,5.5029
+Mallorca,4,"Edinburgh, Munich",0.4487,58.3204,5.283
+Mallorca,5,"Trentino, Bordeaux",0.5608,49.3288,5.4579
+Menorca,1,"Vienna, Costa Brava",0.5702,36.1428,5.6029
+Menorca,2,"Venice, Vienna",0.3462,48.4353,5.5801
+Menorca,3,"Zurich, Bordeaux",0.3616,47.4624,5.084
+Menorca,4,"Bordeaux, Mallorca",0.5623,37.2096,5.7838
+Menorca,5,"Mallorca, Bergamo",0.5548,39.1386,5.7994
+Munich,1,"Bergamo, Venice, Malaga, Stockholm, Amsterdam, Lisbon, Menorca, Seville",0.5648,45.1909,5.3128
+Munich,2,"Pays Basque, Rome, Seville, Crete, Malaga, Zurich, Amsterdam, Mallorca",0.5403,46.2767,5.1153
+Munich,3,"Costa Brava, Copenhagen, Amsterdam, Crete, Trentino, Venice, Pays Basque, Mallorca",0.5373,46.567,5.3045
+Munich,4,"Pays Basque, Venice, Malaga, Rome, Vienna, Seville, Athens, Copenhagen",0.5658,44.5184,5.1406
+Munich,5,"Lisbon, Seville, Mallorca, Bergamo, Menorca, Malaga, Crete, Zurich",0.4873,49.5575,5.0216
+Pays Basque,1,"Copenhagen, Costa Brava, Menorca",0.6684,38.4026,5.2542
+Pays Basque,2,"Edinburgh, Bordeaux, Malaga",0.7343,33.6055,5.0077
+Pays Basque,3,"Edinburgh, Copenhagen, Crete",0.7018,34.7028,5.0974
+Pays Basque,4,"Lisbon, Rome, Crete",0.6881,35.157,5.062
+Pays Basque,5,"Munich, Copenhagen, Costa Brava",0.6419,40.9526,5.2308
+Rome,1,"Trentino, Vienna, Menorca, Malaga",0.4743,35.4693,5.0742
+Rome,2,"Zurich, Venice, Malaga, Trentino",0.5543,32.4457,5.0957
+Rome,3,"Venice, Seville, Munich, Malaga",0.5213,34.5096,5.0985
+Rome,4,"Munich, Menorca, Amsterdam, Bordeaux",0.4457,36.4335,4.9085
+Rome,5,"Munich, Bergamo, Stockholm, Vienna",0.4718,36.1309,5.1047
+Seville,1,"Mallorca, Munich, Athens, Zurich",0.3758,37.4097,4.5562
+Seville,2,"Bordeaux, Trentino, Zurich, Venice",0.4072,34.6905,4.4253
+Seville,3,"Venice, Stockholm, Pays Basque, Vienna",0.4201,35.1042,4.4316
+Seville,4,"Athens, Munich, Mallorca, Amsterdam",0.3665,37.8666,4.5518
+Seville,5,"Amsterdam, Bergamo, Venice, Mallorca",0.3991,35.4873,4.468
+Stockholm,1,"Mallorca, Zurich, Rome, Munich, Malaga, Lisbon, Seville, Edinburgh",0.6738,38.0531,4.9968
+Stockholm,2,"Athens, Pays Basque, Rome, Zurich, Edinburgh, Menorca, Mallorca, Vienna",0.6631,38.3653,5.1132
+Stockholm,3,"Copenhagen, Vienna, Zurich, Trentino, Mallorca, Crete, Pays Basque, Malaga",0.6687,37.769,5.0944
+Stockholm,4,"Bordeaux, Vienna, Costa Brava, Mallorca, Bergamo, Munich, Rome, Zurich",0.6812,37.3828,4.9681
+Stockholm,5,"Pays Basque, Bergamo, Rome, Lisbon, Menorca, Vienna, Venice, Amsterdam",0.6705,38.1877,5.1318
+Trentino,1,"Pays Basque, Mallorca, Amsterdam",0.2137,37.2943,5.3911
+Trentino,2,"Lisbon, Athens, Rome",0.2807,36.5733,5.0913
+Trentino,3,"Vienna, Malaga, Costa Brava",0.3378,34.5338,5.3434
+Trentino,4,"Amsterdam, Costa Brava, Mallorca",0.3129,35.0917,5.3799
+Trentino,5,"Rome, Bergamo, Mallorca",0.2159,39.1007,5.1629
+Venice,1,"Seville, Amsterdam, Pays Basque, Costa Brava",0.5224,36.241,5.2924
+Venice,2,"Amsterdam, Menorca, Athens, Vienna",0.5271,34.9123,5.2995
+Venice,3,"Athens, Munich, Mallorca, Trentino",0.5828,32.8921,5.2307
+Venice,4,"Lisbon, Copenhagen, Bergamo, Trentino",0.5532,35.2312,5.1655
+Venice,5,"Stockholm, Costa Brava, Amsterdam, Pays Basque",0.4991,35.3387,5.2422
+Vienna,1,"Pays Basque, Mallorca, Seville, Amsterdam, Zurich, Trentino, Rome, Bergamo",0.568,35.5787,4.891
+Vienna,2,"Trentino, Rome, Stockholm, Venice, Pays Basque, Athens, Munich, Seville",0.5584,35.7008,4.7772
+Vienna,3,"Zurich, Menorca, Lisbon, Stockholm, Crete, Mallorca, Athens, Edinburgh",0.5503,35.8453,4.8709
+Vienna,4,"Malaga, Seville, Edinburgh, Venice, Menorca, Zurich, Munich, Athens",0.6066,33.419,4.7631
+Vienna,5,"Bordeaux, Costa Brava, Malaga, Seville, Pays Basque, Bergamo, Athens, Edinburgh",0.5746,34.6522,5.0039
+Zurich,1,"Crete, Menorca, Mallorca, Lisbon, Trentino, Vienna, Copenhagen, Bergamo",0.6072,32.506,5.412
+Zurich,2,"Bergamo, Vienna, Rome, Trentino, Lisbon, Venice, Munich, Edinburgh",0.5868,33.697,5.2186
+Zurich,3,"Pays Basque, Copenhagen, Mallorca, Crete, Edinburgh, Athens, Malaga, Munich",0.4992,38.4534,5.2435
+Zurich,4,"Amsterdam, Malaga, Costa Brava, Copenhagen, Edinburgh, Venice, Lisbon, Rome",0.5849,33.7085,5.5073
+Zurich,5,"Mallorca, Stockholm, Crete, Edinburgh, Venice, Lisbon, Menorca, Malaga",0.5238,38.4636,5.4537
