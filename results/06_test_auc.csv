@@ -1,6 +1,0 @@
-group,listings,AUC logistic,AUC gradient boosting
-all test listings,13044,0.6367,0.6765
-Island resorts,1632,0.6218,0.6861
-Regional getaways,2682,0.6259,0.6801
-Warm southern cities,3935,0.627,0.6662
-Northern & central cities,4795,0.6573,0.6806
