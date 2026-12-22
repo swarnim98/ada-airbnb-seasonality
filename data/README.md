@@ -52,6 +52,13 @@ are written in `code/helpers.py` (`FX`).
 [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 It may be shared and adapted with attribution: data from Inside Airbnb, insideairbnb.com.
 
-**Why the files are not in this repository:** `code/01_data.ipynb` downloads
-them into `data/raw/` (about 0.6 GB compressed) and writes the cleaned tables to
-`data/processed/`. Both folders are git-ignored so the repository stays small.
+**Why the files are not in this repository:** the data are scraped from the
+Airbnb website and large (84 files, about 0.6 GB compressed), so the repository
+contains the code that fetches them instead. `code/01_get_data.ipynb` downloads
+them into `data/raw/`, and `code/02_clean.ipynb` writes the cleaned tables to
+`data/processed/`. Both folders are git-ignored.
+
+**Cleaning (details in `code/02_clean.ipynb`, counts in `results/02_cleaning.csv`):**
+of 1,036,905 listing rows, 862,425 have a price; 1,034 prices below 10 or above
+5,000 EUR per night are dropped as placeholders or errors, leaving 861,391
+listing-snapshots of 282,361 distinct listings.
