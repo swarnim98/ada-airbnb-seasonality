@@ -3,67 +3,51 @@
 Semester project, Advanced Data Analytics, HEC Lausanne (UNIL), Autumn 2026.
 Author: **Swarnima Dhabriya**
 
-## Research question
-What drives Airbnb listing prices, do these drivers hold across European cities,
-and how do prices move through the seasons?
-
-The project uses 21 European cities and regions from Inside Airbnb (islands,
-regional and mountain areas, warm southern cities, northern cities, capitals),
-each with four 2026 snapshots (March, June, September, December), so the same
-listings can be followed through the year.
-
-## Plan
-| Step | Question | Notebook | Status |
-|---|---|---|---|
-| Data | Download, convert prices to EUR, clean, build features | `code/01_data.ipynb` | done |
-| 1 | One price model for all cities: which drivers matter, and do they hold in cities the model has not seen? | `code/02_global_model.ipynb` | done |
-| 2 | Which types of destination exist? Cluster cities by the amenities their listings offer | `code/03_city_clusters.ipynb` | done |
-| 3 | Does a model per destination cluster predict better than one global model? Do drivers differ by cluster? | `code/04_cluster_models.ipynb` | done |
-| 4 | Seasonality: same listings across March, June, September, December, by destination cluster | `code/05_seasonality.ipynb` | done |
-| 5 | Which listings raise prices most in peak season? Classifier judged by AUC on unseen hosts | `code/06_seasonal_raisers.ipynb` | done |
-
-The first version of the project (four places, seasonality only) is kept in
-`archive/v1_four_places/` for reference.
-
-## Repository contents
-| Path | What it is |
-|---|---|
-| `code/helpers.py` | The 21 cities and snapshot dates, exchange rates, download, cleaning and feature rules |
-| `code/01_data.ipynb` | Downloads 84 Inside Airbnb files into `data/raw/`, writes cleaned tables to `data/processed/` |
-| `code/02_global_model.ipynb` | Step 1: ridge, random forest and gradient boosting; known vs unseen cities; drivers |
-| `code/03_city_clusters.ipynb` | Step 2: PCA, k-means, Ward and Gaussian mixture clustering of the 21 cities into 4 destination types |
-| `code/04_cluster_models.ipynb` | Step 3: leave-one-city-out test of global vs cluster models; drivers and amenity premiums by cluster |
-| `code/05_seasonality.ipynb` | Step 4: fixed-effects panel regression of same-listing prices by season; permutation test of clusters |
-| `code/06_seasonal_raisers.ipynb` | Step 5: logistic regression and gradient-boosting classifier of strong seasonal raisers, split by host |
-| `results/` | Result tables (CSV) written by the notebooks |
-| `figures/` | Figures written by the notebooks |
-| `data/README.md` | Data source, snapshots used, currency conversion, licence |
-| `paper/` | The paper |
-| `recording.md` | Link to the ~15-minute recording |
+## What the project does
+It asks **what drives Airbnb listing prices, and whether these drivers hold
+across cities and seasons**, using Inside Airbnb data for 21 European cities
+and regions, each observed in March, June, September and December 2026.
+The cities are first grouped into destination types by the amenities their
+listings offer (PCA, k-means); price models (ridge regression, gradient
+boosting) then test whether the drivers of a listing's price relative to its
+city transfer to cities and seasons they were not trained on; finally, the same
+listings are followed through the year to compare seasonal price patterns
+between destination types (fixed-effects regression, permutation test).
 
 ## How to reproduce
 ```bash
 pip install -r requirements.txt
-cd code
-# run the notebooks in order, each top to bottom: 01_data -> 02_global_model -> 03_city_clusters -> 04_cluster_models -> 05_seasonality -> 06_seasonal_raisers
 ```
-Each notebook reads only files written by earlier notebooks. `01_data` needs
-internet access and about 1 GB of disk space.
+Then run the notebooks in `code/` in order, each top to bottom (Restart Kernel
+and Run All):
 
-**Run time and memory** (designed for a 1-CPU / 4 GB Nuvolos workspace;
-measured on a laptop limited to one thread):
+| Notebook | What it does | Run time (1 CPU) | Peak memory |
+|---|---|---|---|
+| `01_get_data` | downloads the 84 Inside Airbnb files to `data/raw/` | 5-20 min (download) | 0.1 GB |
+| `02_clean` | prices to EUR, cleaning, features, data exploration | about 1.5 min | 0.9 GB |
+| `03_model_clusters` | destination types: PCA, k-means, Ward, stability | under 1 min | 0.3 GB |
+| `04_model_prices` | ridge vs gradient boosting; known and unseen cities; drivers; global vs cluster models; amenity premiums; other seasons | about 15 min (25 min on Nuvolos) | 0.5 GB |
+| `05_model_seasonality` | same-listing seasonal index (fixed effects, bootstrap), permutation test | under 1 min | 0.6 GB |
+| `06_figures` | draws every figure from the tables in `results/` | under 1 min | 0.3 GB |
 
-| Notebook | Run time | Peak memory |
-|---|---|---|
-| `01_data` | about 1.5 min once the 84 files (0.6 GB) are downloaded; downloading adds 5-20 min | 1.1 GB |
-| `02_global_model` | about 10.5 min (expect 15-25 min on Nuvolos) | 0.75 GB |
-| `03_city_clusters` | under 1 min | 0.5 GB |
-| `04_cluster_models` | about 9 min (expect 15-20 min on Nuvolos) | 0.7 GB |
-| `05_seasonality` | under 1 min | 0.7 GB |
-| `06_seasonal_raisers` | about 2 min (expect 3-5 min on Nuvolos) | 1.0 GB |
+Each notebook reads only what earlier notebooks saved. Shared code (cities,
+exchange rates, download, cleaning and feature rules, cluster names) is in
+`code/helpers.py`. All results were produced on the course's Nuvolos workspace
+(1 CPU, 4 GB) with the package versions in `requirements.txt`.
+
+## Repository contents
+| Path | What it is |
+|---|---|
+| `paper.pdf` | the paper |
+| `code/` | the six notebooks and `helpers.py` |
+| `data/README.md` | data source, files used, cleaning, licence |
+| `results/` | every result table (CSV), named after the notebook that wrote it |
+| `figures/` | every figure (PNG), drawn by `06_figures` |
+| `recording.md` | link to the ~15-minute recording |
 
 ## Data
-Inside Airbnb, CC BY 4.0. See [`data/README.md`](data/README.md).
+Inside Airbnb (insideairbnb.com), licence CC BY 4.0. The data are not stored
+here; `01_get_data` downloads them. See [`data/README.md`](data/README.md).
 
 ## Use of AI tools
 Declared in the appendix of the paper.
