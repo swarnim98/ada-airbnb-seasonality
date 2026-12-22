@@ -358,7 +358,7 @@ def clean(df):
     return p, counts
 
 
-MAX_PER_CITY = 3000   # listings per city used by the models (keeps runs light on 1 CPU / 4 GB)
+MAX_PER_CITY = 2000   # listings per city used by the price models (keeps runs light on 1 CPU / 4 GB)
 
 
 def sample_per_city(df, n=MAX_PER_CITY, seed=SEED):
@@ -401,11 +401,27 @@ FAMILY = {
 
 
 def load_snapshot(snap, cities=None):
-    """Cleaned listings of one snapshot (from 01_data), optionally some cities only."""
+    """Cleaned listings of one snapshot (written by 02_clean), optionally some cities only."""
     df = pd.read_parquet(PROCESSED / f"listings_{snap}.parquet")
     return df if cities is None else df[df["city"].isin(cities)]
 
 
+# ---------------------------------------------------------------- destination clusters
+# Written by 03_model_clusters; read by 04, 05 and 06.
+CLUSTER_ORDER = ["Island resorts", "Regional getaways", "Warm southern cities", "Northern & central cities"]
+CLUSTER_COLORS = dict(zip(CLUSTER_ORDER, ["#1b9e77", "#7570b3", "#d95f02", "#386cb0"]))
+
+
+def load_clusters():
+    """City -> destination cluster (Series), from results/03_city_clusters.csv."""
+    return pd.read_csv(RESULTS / "03_city_clusters.csv", index_col="city")["cluster"]
+
+
+def cities_by_cluster(clusters):
+    """Cities ordered by cluster, then alphabetically (used for tables and figures)."""
+    return [c for k in CLUSTER_ORDER for c in sorted(clusters.index[clusters == k])]
+
+
 def savefig(fig, name):
-    """Save a figure to figures/ as PNG (used by every notebook)."""
+    """Save a figure to figures/ as PNG (used by 06_figures)."""
     fig.savefig(FIGURES / f"{name}.png", dpi=200, bbox_inches="tight")
