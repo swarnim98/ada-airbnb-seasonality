@@ -1,0 +1,8 @@
+principal components,variance explained,k-means agreement,Ward agreement,silhouette,cities in another cluster (k-means)
+2,0.651,0.7078,0.8572,0.4614,"Bergamo -> Northern & central cities, Vienna -> Warm southern cities"
+3,0.742,0.7618,0.837,0.3915,"Costa Brava -> Island resorts, Vienna -> Warm southern cities"
+4,0.8009,0.837,1.0,0.3387,Vienna -> Warm southern cities
+5,0.838,0.6973,1.0,0.2948,"Lisbon -> Warm southern cities, Vienna -> Warm southern cities"
+6,0.872,0.6973,1.0,0.2747,"Lisbon -> Warm southern cities, Vienna -> Warm southern cities"
+8,0.9244,1.0,1.0,0.2607,none
+10,0.9608,1.0,1.0,0.2366,none
