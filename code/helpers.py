@@ -365,23 +365,19 @@ NUM_FEATURES = [
     "density_1km", "density_rel", "km_to_hotspot", "n_amenities",
 ] + ["am_" + k for k in AMENITY_FLAGS]
 
-# Feature families, used to sum feature importance
-FAMILY_MEMBERS = {
-    "size": ["accommodates", "bedrooms", "beds", "bathrooms", "bath_shared"],
-    "property type": CAT_FEATURES,
-    "booking rules & availability": ["minimum_nights", "maximum_nights", "availability_30",
-                                     "availability_365", "lead_days", "quote_nights", "has_license"],
-    "reviews": ["number_of_reviews", "number_of_reviews_ltm", "reviews_per_month",
-                "estimated_occupancy_l365d", "days_since_last_review", "days_since_first_review"],
-    "guest ratings": [c for c in NUM_FEATURES if c.startswith("review_scores")],
-    "host": ["superhost", "host_verified", "host_has_pic", "host_years", "host_listings"],
-    "location": ["density_1km", "density_rel", "km_to_hotspot"],
-    "amenities": ["n_amenities"] + ["am_" + k for k in AMENITY_FLAGS],
+# Families used to sum feature importance
+FAMILY = {
+    **{c: "size" for c in ["accommodates", "bedrooms", "beds", "bathrooms", "bath_shared"]},
+    **{c: "property type" for c in CAT_FEATURES},
+    **{c: "booking rules & availability" for c in ["minimum_nights", "maximum_nights", "availability_30",
+                                                   "availability_365", "lead_days", "quote_nights", "has_license"]},
+    **{c: "reviews" for c in ["number_of_reviews", "number_of_reviews_ltm", "reviews_per_month",
+                              "estimated_occupancy_l365d", "days_since_last_review", "days_since_first_review"]},
+    **{c: "guest ratings" for c in NUM_FEATURES if c.startswith("review_scores")},
+    **{c: "host" for c in ["superhost", "host_verified", "host_has_pic", "host_years", "host_listings"]},
+    **{c: "location" for c in ["density_1km", "density_rel", "km_to_hotspot"]},
+    **{c: "amenities" for c in ["n_amenities"] + ["am_" + k for k in AMENITY_FLAGS]},
 }
-FAMILY = {}
-for family, features in FAMILY_MEMBERS.items():
-    for f in features:
-        FAMILY[f] = family
 
 
 def load_snapshot(snap, cities=None):
@@ -403,10 +399,7 @@ def load_clusters():
 
 def cities_by_cluster(clusters):
     """Cities ordered by cluster, then alphabetically (used for tables and figures)."""
-    ordered = []
-    for k in CLUSTER_ORDER:
-        ordered += sorted(clusters.index[clusters == k])
-    return ordered
+    return [c for k in CLUSTER_ORDER for c in sorted(clusters.index[clusters == k])]
 
 
 def savefig(fig, name):
