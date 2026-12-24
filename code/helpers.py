@@ -1,8 +1,7 @@
-"""Shared code for the project "What drives Airbnb prices across European cities
-and seasons?" (21 cities, four 2026 snapshots).
+"""Shared code for the Airbnb project (21 cities, four 2026 snapshots).
 
-Every notebook in code/ imports from here, so the list of cities, the snapshot
-dates, the exchange rates and the cleaning / feature rules are defined once.
+All notebooks import from here: the cities, scrape dates, exchange rates and the
+cleaning and feature rules.
 """
 from pathlib import Path
 import json
@@ -13,35 +12,28 @@ import urllib.request
 import numpy as np
 import pandas as pd
 
-# ---------------------------------------------------------------- paths
+# Paths
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 FIGURES = ROOT / "figures"
 RESULTS = ROOT / "results"
-for _p in (RAW, PROCESSED, FIGURES, RESULTS):
-    _p.mkdir(parents=True, exist_ok=True)
+for folder in (RAW, PROCESSED, FIGURES, RESULTS):
+    folder.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
 BASE_URL = "https://data.insideairbnb.com"
 
-# ---------------------------------------------------------------- cities
-# 21 European cities and regions from Inside Airbnb. They were chosen so that
-#   - every city has a priced file for all four 2026 snapshots (March, June,
-#     September, December), so the same listings can be followed all year, and
-#   - all kinds of destination are covered: sun-and-sea islands, regional /
-#     countryside and mountain areas, warm southern cities, northern cities and
-#     large "work-and-stay" capitals (based on a first clustering of all 53
-#     European cities by amenity shares, done while planning the project).
-# Very large regions (London, Paris, Sicily, Puglia, Greek islands) were left
-# out to keep the project light enough for a 1-CPU / 4 GB Nuvolos workspace.
-# Excluded for missing data (checked 20 Dec 2026 by counting priced rows):
-# March 2026 prices are empty for Berlin, Bologna, Brussels, Budapest, Florence,
-# Milan, Naples, Prague, Valencia and the Greek islands; the December 2026 files
-# of Barcelona and Milan are empty placeholders; December 2025 files are not
-# used (no prices, or an older layout without quote dates).
-# The December 2026 files (scraped 29 Nov - 11 Dec 2026) were not yet listed on
-# insideairbnb.com/get-the-data when downloaded; they are on the same file
+# Cities
+# 21 European cities and regions. Each one has prices in all four 2026 snapshots,
+# and together they cover islands, countryside and mountain regions, warm
+# southern cities and northern cities. Very large regions (London, Paris, Sicily,
+# Puglia, Greek islands) were left out so that everything runs in 4 GB of memory.
+# Left out for missing prices (checked 20 Dec 2026): Berlin, Bologna, Brussels,
+# Budapest, Florence, Milan, Naples, Prague, Valencia and the Greek islands have
+# no March 2026 prices; the December 2026 files of Barcelona and Milan are empty.
+# The December 2026 files (dated 1 to 11 Dec 2026) were not yet listed on
+# insideairbnb.com/get-the-data when downloaded, but they are on the same file
 # server with the same layout.
 # Format: name: (path on data.insideairbnb.com, currency, {snapshot: scrape date})
 SNAPSHOTS = ["Mar", "Jun", "Sep", "Dec"]
@@ -76,22 +68,16 @@ def snapshots_of(city):
     """Snapshots with prices for a city, in time order."""
     return [s for s in SNAPSHOTS if s in CITIES[city][2]]
 
-
-def scrape_date(city, snap):
-    return CITIES[city][2][snap]
-
-# ---------------------------------------------------------------- exchange rates
-# Inside Airbnb shows every price with a "$" sign, but the amount is in the
-# local currency (e.g. an Edinburgh median of 230 is pounds, a Copenhagen median
-# of 1,700 is Danish kroner). Prices are converted to EUR with the ECB euro reference
-# rate (units of currency per 1 EUR), monthly average for the scrape month;
-# December 2026 is the average of 1-18 Dec 2026. Source: ECB Data Portal,
-# series EXR.M.<CUR>.EUR.SP00.A, retrieved 20 Dec 2026.
+# Exchange rates
+# Inside Airbnb shows a "$" sign, but prices are in the local currency (an
+# Edinburgh median of 230 is in pounds). ECB reference rates, units per 1 EUR,
+# monthly average of the scrape month (December 2026: 1 to 18 Dec).
+# Source: ECB Data Portal, series EXR.M.<CUR>.EUR.SP00.A, retrieved 20 Dec 2026.
 FX = {
-    "GBP": {"2026-03": 0.8663, "2026-06": 0.8637, "2026-08": 0.8561, "2026-09": 0.8581, "2026-11": 0.8353, "2026-12": 0.8356},
-    "CHF": {"2026-03": 0.9094, "2026-06": 0.9205, "2026-08": 0.9362, "2026-09": 0.9430, "2026-11": 0.9195, "2026-12": 0.9274},
-    "DKK": {"2026-03": 7.4717, "2026-06": 7.4744, "2026-08": 7.4755, "2026-09": 7.4752, "2026-11": 7.4746, "2026-12": 7.4745},
-    "SEK": {"2026-03": 10.7614, "2026-06": 10.9548, "2026-08": 11.0232, "2026-09": 11.2329, "2026-11": 11.1017, "2026-12": 11.2678},
+    "GBP": {"2026-03": 0.8663, "2026-06": 0.8637, "2026-09": 0.8581, "2026-12": 0.8356},
+    "CHF": {"2026-03": 0.9094, "2026-06": 0.9205, "2026-09": 0.9430, "2026-12": 0.9274},
+    "DKK": {"2026-03": 7.4717, "2026-06": 7.4744, "2026-09": 7.4752, "2026-12": 7.4745},
+    "SEK": {"2026-03": 10.7614, "2026-06": 10.9548, "2026-09": 11.2329, "2026-12": 11.2678},
 }
 
 
@@ -99,7 +85,7 @@ def eur_rate(currency, date):
     """Units of `currency` per EUR in the month of `date` (1.0 for EUR)."""
     return 1.0 if currency == "EUR" else FX[currency][date[:7]]
 
-# ---------------------------------------------------------------- download
+# Download
 def slug(city):
     return CITIES[city][0].split("/")[-1]
 
@@ -130,11 +116,9 @@ def download(city, snap, overwrite=False):
     tmp.rename(dest)
     return dest
 
-# ---------------------------------------------------------------- amenities
-# Each listing has a JSON list of free-text amenities ("Private outdoor pool -
-# available all year", "Sea view", ...). They are mapped to the flags below by
-# regular expressions on the lower-cased text; a listing has the flag if any of
-# its amenities matches.
+# Amenities
+# Each listing has a list of free-text amenities ("Private outdoor pool", "Sea
+# view", ...). A listing gets a flag if any of its amenities matches the pattern.
 AMENITY_FLAGS = {
     # leisure and outdoor
     "pool": r"\bpool\b(?! table)",
@@ -199,11 +183,8 @@ _AMENITY_RE = {k: re.compile(v) for k, v in AMENITY_FLAGS.items()}
 
 
 def amenity_flags(amenities):
-    """Series of JSON amenity lists -> DataFrame of 0/1 flags + n_amenities.
-
-    Each distinct amenity text is matched once, so this is fast even for
-    60,000 listings with 40 amenities each.
-    """
+    """0/1 amenity flags and the number of amenities for each listing.
+    Each distinct amenity text is matched only once, which keeps it fast."""
     lists = amenities.map(lambda s: json.loads(s) if isinstance(s, str) else [])
     long = lists.explode().dropna().astype(str).str.lower()
     vocab = pd.Series(long.unique())
@@ -215,7 +196,7 @@ def amenity_flags(amenities):
     flags["n_amenities"] = lists.map(len).astype("int16")
     return flags
 
-# ---------------------------------------------------------------- location
+# Location
 def local_density(lat, lon, radius_km=1.0):
     """Number of other listings of the same city within `radius_km`."""
     from sklearn.neighbors import BallTree
@@ -229,7 +210,7 @@ def km_between(lat, lon, lat0, lon0):
     a = np.sin((lat - lat0) / 2) ** 2 + np.cos(lat) * np.cos(lat0) * np.sin((lon - lon0) / 2) ** 2
     return 2 * 6371.0 * np.arcsin(np.sqrt(a))
 
-# ---------------------------------------------------------------- features
+# Features
 USE_COLS = [
     "id", "host_id", "last_scraped", "neighbourhood_cleansed", "latitude", "longitude",
     "property_type", "room_type", "accommodates", "bathrooms", "bathrooms_text",
@@ -324,8 +305,7 @@ def build_features(city, snap):
     out["host_years"] = pd.to_numeric(d["hosts_time_as_host_years"], errors="coerce")
     out["host_listings"] = pd.to_numeric(d["calculated_host_listings_count"], errors="coerce")
 
-    # location within the city: how many listings are within 1 km, relative to
-    # the busiest spot of the city, and the distance to that spot
+    # location: listings within 1 km, and distance to the busiest spot of the city
     ok = d["latitude"].notna() & d["longitude"].notna()
     dens = pd.Series(np.nan, index=d.index)
     dens[ok] = local_density(d.loc[ok, "latitude"].values, d.loc[ok, "longitude"].values)
@@ -338,7 +318,7 @@ def build_features(city, snap):
     out = out.join(amenity_flags(d["amenities"]))
     return out
 
-# ---------------------------------------------------------------- cleaning
+# Cleaning
 PRICE_MIN, PRICE_MAX = 10, 5000   # EUR per night; outside = placeholder or error
 
 
@@ -352,25 +332,25 @@ def clean(df):
     counts.update(dropped_price=int(bad_price.sum()), dropped_size=int((bad_size & ~bad_price).sum()),
                   kept=len(p))
     p = p.assign(log_price=np.log(p["price_eur"]))
-    # float32 halves the memory use (enough precision for every feature)
+    # float32 to save memory
     f64 = p.select_dtypes("float64").columns
     p[f64] = p[f64].astype("float32")
     return p, counts
 
 
-MAX_PER_CITY = 2000   # listings per city used by the price models (keeps runs light on 1 CPU / 4 GB)
+MAX_PER_CITY = 2000   # listings per city used by the price models (memory limit)
 
 
 def sample_per_city(df, n=MAX_PER_CITY, seed=SEED):
     """Random sample of at most n listings per city (all listings if fewer)."""
     import warnings
-    with warnings.catch_warnings():   # pandas >= 2.2 warns about groupby.apply; the result is the same
+    with warnings.catch_warnings():   # hides a pandas FutureWarning
         warnings.simplefilter("ignore", FutureWarning)
         return (df.groupby("city", group_keys=False)
                   .apply(lambda g: g.sample(min(n, len(g)), random_state=seed))
                   .reset_index(drop=True))
 
-# ---------------------------------------------------------------- model features
+# Model features
 CAT_FEATURES = ["room_type", "property_group"]
 NUM_FEATURES = [
     "accommodates", "bedrooms", "beds", "bathrooms", "bath_shared",
@@ -385,19 +365,23 @@ NUM_FEATURES = [
     "density_1km", "density_rel", "km_to_hotspot", "n_amenities",
 ] + ["am_" + k for k in AMENITY_FLAGS]
 
-# Families used to summarise feature importance
-FAMILY = {
-    **{c: "size" for c in ["accommodates", "bedrooms", "beds", "bathrooms", "bath_shared"]},
-    **{c: "property type" for c in CAT_FEATURES},
-    **{c: "booking rules & availability" for c in ["minimum_nights", "maximum_nights", "availability_30",
-                                                   "availability_365", "lead_days", "quote_nights", "has_license"]},
-    **{c: "reviews" for c in ["number_of_reviews", "number_of_reviews_ltm", "reviews_per_month",
-                              "estimated_occupancy_l365d", "days_since_last_review", "days_since_first_review"]},
-    **{c: "guest ratings" for c in NUM_FEATURES if c.startswith("review_scores")},
-    **{c: "host" for c in ["superhost", "host_verified", "host_has_pic", "host_years", "host_listings"]},
-    **{c: "location" for c in ["density_1km", "density_rel", "km_to_hotspot"]},
-    **{c: "amenities" for c in ["n_amenities"] + ["am_" + k for k in AMENITY_FLAGS]},
+# Feature families, used to sum feature importance
+FAMILY_MEMBERS = {
+    "size": ["accommodates", "bedrooms", "beds", "bathrooms", "bath_shared"],
+    "property type": CAT_FEATURES,
+    "booking rules & availability": ["minimum_nights", "maximum_nights", "availability_30",
+                                     "availability_365", "lead_days", "quote_nights", "has_license"],
+    "reviews": ["number_of_reviews", "number_of_reviews_ltm", "reviews_per_month",
+                "estimated_occupancy_l365d", "days_since_last_review", "days_since_first_review"],
+    "guest ratings": [c for c in NUM_FEATURES if c.startswith("review_scores")],
+    "host": ["superhost", "host_verified", "host_has_pic", "host_years", "host_listings"],
+    "location": ["density_1km", "density_rel", "km_to_hotspot"],
+    "amenities": ["n_amenities"] + ["am_" + k for k in AMENITY_FLAGS],
 }
+FAMILY = {}
+for family, features in FAMILY_MEMBERS.items():
+    for f in features:
+        FAMILY[f] = family
 
 
 def load_snapshot(snap, cities=None):
@@ -406,7 +390,7 @@ def load_snapshot(snap, cities=None):
     return df if cities is None else df[df["city"].isin(cities)]
 
 
-# ---------------------------------------------------------------- destination clusters
+# Destination clusters
 # Written by 03_model_clusters; read by 04, 05 and 06.
 CLUSTER_ORDER = ["Island resorts", "Regional getaways", "Warm southern cities", "Northern & central cities"]
 CLUSTER_COLORS = dict(zip(CLUSTER_ORDER, ["#1b9e77", "#7570b3", "#d95f02", "#386cb0"]))
@@ -419,7 +403,10 @@ def load_clusters():
 
 def cities_by_cluster(clusters):
     """Cities ordered by cluster, then alphabetically (used for tables and figures)."""
-    return [c for k in CLUSTER_ORDER for c in sorted(clusters.index[clusters == k])]
+    ordered = []
+    for k in CLUSTER_ORDER:
+        ordered += sorted(clusters.index[clusters == k])
+    return ordered
 
 
 def savefig(fig, name):
