@@ -34,9 +34,19 @@ of Barcelona and Milan are empty placeholders. December 2025 files are not used:
 those scraped in December have no prices, and the others use an older layout
 without the quote dates.
 
-The December 2026 files were not yet listed on the "Get the data" page when they
-were downloaded (20 Dec 2026); they are on the same file server
-(`data.insideairbnb.com`) with the same layout as the other snapshots.
+The December 2026 files were not yet listed on the "Get the Data" page when
+they were downloaded (20 Dec 2026), which still showed September 2026. They are
+on the same file server, with the same layout, and each file can be downloaded
+from its full address:
+
+```
+https://data.insideairbnb.com/<country>/<region>/<city>/<date>/data/listings.csv.gz
+```
+
+for example
+https://data.insideairbnb.com/the-netherlands/north-holland/amsterdam/2026-12-01/data/listings.csv.gz.
+Opening only a folder address (ending in `/data/`) gives an "Access Denied" page;
+the full file address works. All 84 addresses are in `results/01_files.csv`.
 
 **What the price is:** the nightly price Airbnb quoted for the next bookable
 stay (`price_quote_checkin_date` to `price_quote_checkout_date`), usually
