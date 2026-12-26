@@ -343,12 +343,8 @@ MAX_PER_CITY = 2000   # listings per city used by the price models (memory limit
 
 def sample_per_city(df, n=MAX_PER_CITY, seed=SEED):
     """Random sample of at most n listings per city (all listings if fewer)."""
-    import warnings
-    with warnings.catch_warnings():   # hides a pandas FutureWarning
-        warnings.simplefilter("ignore", FutureWarning)
-        return (df.groupby("city", group_keys=False)
-                  .apply(lambda g: g.sample(min(n, len(g)), random_state=seed))
-                  .reset_index(drop=True))
+    return pd.concat([g.sample(min(n, len(g)), random_state=seed)
+                      for _, g in df.groupby("city")]).reset_index(drop=True)
 
 # Model features
 CAT_FEATURES = ["room_type", "property_group"]
