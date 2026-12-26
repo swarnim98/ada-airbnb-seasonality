@@ -18,6 +18,10 @@ between destination types (fixed-effects regression, permutation test).
 ```bash
 pip install -r requirements.txt
 ```
+The versions are pinned (Python 3.12). Other versions can shift a few numbers
+slightly (about 0.01 in R2), so the exact numbers in the paper need these
+versions. `01_get_data` needs internet access to data.insideairbnb.com.
+
 Then run the notebooks in `code/` in order, each top to bottom (Restart Kernel
 and Run All):
 
